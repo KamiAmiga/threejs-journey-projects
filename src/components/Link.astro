@@ -1,10 +1,15 @@
 ---
-const { class: className, href, withIcon, ...rest } = Astro.props
+const { class: className, href, withIcon, iconStart, ...rest } = Astro.props
 ---
 
 <a
   href={href}
-  class:list={['link', className, { 'link--with-icon': withIcon }]}
+  class:list={[
+    'link',
+    className,
+    { 'link--with-icon': withIcon },
+    { 'link--with-icon-start': withIcon && iconStart },
+  ]}
   {...rest}
 >
   <slot />
@@ -32,5 +37,9 @@ const { class: className, href, withIcon, ...rest } = Astro.props
     gap: 0.5rem;
     grid-template-columns: 1.5rem 1fr;
     width: fit-content;
+  }
+
+  .link--with-icon-start {
+    grid-template-columns: 1fr 1.5rem;
   }
 </style>

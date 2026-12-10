@@ -1,58 +1,1317 @@
 ---
 import Description from '../components/Description.astro'
+import Link from '../components/Link.astro'
 import Layout from '../layouts/Layout.astro'
+import ChevronLeft from '../assets/icons/chevron-left.svg'
+import ChevronRight from '../assets/icons/chevron-right.svg'
+import ThreeJSLogo from '../assets/threejs-logo.svg'
+import JSLogo from '../assets/javascript-logo.svg'
+import TSLogo from '../assets/typescript-logo.svg'
+import HTML5Logo from '../assets/html5-logo.svg'
+import CSSLogo from '../assets/css-logo.svg'
 ---
 
 <Layout>
-  <header id="intro" class="page squared-paper">
-    <Description title="My journey with three.js journey">
-      <!-- <h1>My journey with three.js journey</h1> -->
-      <p>
-        Welcome to this website where I'll share various exercises and
-        experiments done while learning Three.js from the&nbsp;<a
-          href="https://threejs-journey.com/"
-          target="_blank">Bruno Simon's three.js journey lessons</a
-        >.
-      </p>
-    </Description>
-  </header>
+  <div class="scene-wrapper">
+    <div class="scene">
+      <div class="floor"></div>
 
-  <section class="page squared-paper">
-    <h2 class="chapter-title">1: Basics</h2>
+      <div class="walls"></div>
 
-    <div id="chapter1" class="chapter-text">
-      <p>
-        This first chapter is all about fundamentals : geometries, materials,
-        textures... Everything needed to create my first Three.js scenes.
-      </p>
+      <div class="desk">
+        <div class="desk__top">
+          <div class="plant">
+            <div class="plant__pot plant__pot--outer">
+              <div class="plant__pot__side plant__pot__side--t"></div>
+              <div class="plant__pot__side plant__pot__side--tr"></div>
+              <div class="plant__pot__side plant__pot__side--r"></div>
+              <div class="plant__pot__side plant__pot__side--br"></div>
+              <div class="plant__pot__side plant__pot__side--b"></div>
+              <div class="plant__pot__side plant__pot__side--bl"></div>
+              <div class="plant__pot__side plant__pot__side--l"></div>
+              <div class="plant__pot__side plant__pot__side--tl"></div>
+            </div>
 
-      <ul>
-        <li>
-          <a href="/threejs-journey-projects/chapter1/hello-world"
-            >Hello world !</a
-          >
-        </li>
-        <li>
-          <a href="/threejs-journey-projects/chapter1/primitives-ramen-bowl"
-            >Primitive ramen bowl</a
-          >
-        </li>
-        <li>
-          <a href="/threejs-journey-projects/chapter1/pixel-art-bush"
-            >Pixel art bush</a
-          >
-        </li>
-      </ul>
+            <div class="plant__pot plant__pot--inner">
+              <div class="plant__pot__side plant__pot__side--t"></div>
+              <div class="plant__pot__side plant__pot__side--tr"></div>
+              <div class="plant__pot__side plant__pot__side--r"></div>
+              <div class="plant__pot__side plant__pot__side--br"></div>
+              <div class="plant__pot__side plant__pot__side--b"></div>
+              <div class="plant__pot__side plant__pot__side--bl"></div>
+              <div class="plant__pot__side plant__pot__side--l"></div>
+              <div class="plant__pot__side plant__pot__side--tl"></div>
+            </div>
+
+            <div class="plant__soil"></div>
+
+            <div class="plant__leave plant__leave--1"></div>
+            <div class="plant__leave plant__leave--2"></div>
+            <div class="plant__leave plant__leave--3"></div>
+            <div class="plant__leave plant__leave--4"></div>
+            <div class="plant__leave plant__leave--5"></div>
+            <div class="plant__leave plant__leave--6"></div>
+            <div class="plant__leave plant__leave--7"></div>
+            <div class="plant__leave plant__leave--8"></div>
+          </div>
+
+          <div class="pencil">
+            <div class="pencil__side pencil__side--t"></div>
+            <div class="pencil__side pencil__side--tr"></div>
+            <div class="pencil__side pencil__side--br"></div>
+            <div class="pencil__side pencil__side--b"></div>
+            <div class="pencil__side pencil__side--bl"></div>
+            <div class="pencil__side pencil__side--tl"></div>
+          </div>
+
+          <div class="rubber">
+            <div class="rubber__top"></div>
+            <div class="rubber__bottom"></div>
+          </div>
+
+          <div class="sticker sticker--three-js">
+            <ThreeJSLogo class="sticker__logo" />
+          </div>
+
+          <div class="sticker sticker--js">
+            <JSLogo class="sticker__logo" />
+          </div>
+
+          <div class="sticker sticker--ts">
+            <TSLogo class="sticker__logo" />
+          </div>
+
+          <div class="sticker sticker--html">
+            <HTML5Logo class="sticker__logo" />
+          </div>
+
+          <div class="sticker sticker--css">
+            <CSSLogo class="sticker__logo" />
+          </div>
+
+          <div class="notebook">
+            <div class="notebook__cover">
+              <div class="notebook__cover__back"></div>
+              <div class="notebook__cover__front" aria-hidden="true">
+                <ThreeJSLogo class="notebook__cover__front__logo" />
+
+                <div>My journey with three.js journey</div>
+              </div>
+            </div>
+
+            <div class="notebook__side"></div>
+
+            <div class="notebook__fake-pages"></div>
+
+            <header id="intro" class="notebook__page notebook__page--intro">
+              <div class="notebook__page__back squared-paper"></div>
+              <div class="notebook__page__front squared-paper">
+                <Description title="My journey with three.js journey">
+                  <p>
+                    Welcome to this website where I'll share various exercises
+                    and experiments done while learning Three.js from the&nbsp;
+                    <a href="https://threejs-journey.com/" target="_blank">
+                      Bruno Simon's three.js journey lessons
+                    </a>
+                    .
+                  </p>
+                </Description>
+
+                <Link
+                  href="#chapter1-1"
+                  withIcon={true}
+                  iconStart={true}
+                  class="notebook__page__front__link"
+                >
+                  <span>Go to chapter 1</span>
+
+                  <ChevronRight width={32} height={32} stroke="currentColor" />
+                </Link>
+              </div>
+            </header>
+
+            <section id="chapter1-1" class="notebook__page notebook__page--1">
+              <div class="notebook__page__back squared-paper"></div>
+              <div class="notebook__page__front squared-paper">
+                <Description title="Chapter 1 : Basics">
+                  <p>
+                    This first tome is all about fundamentals : geometries,
+                    materials, textures... Everything needed to create my first
+                    Three.js scenes.
+                  </p>
+
+                  <ul>
+                    <li>
+                      <a href="/threejs-journey-projects/chapter1/hello-world">
+                        Hello world !
+                      </a>
+                    </li>
+                    <li>
+                      <a href="/threejs-journey-projects/chapter1/primitives-ramen-bowl">
+                        Primitive ramen bowl
+                      </a>
+                    </li>
+                    <li>
+                      <a href="/threejs-journey-projects/chapter1/pixel-art-bush">
+                        Pixel art bush
+                      </a>
+                    </li>
+                    <li>
+                      <a href="/threejs-journey-projects/chapter1/playing-with-toon-material">
+                        Playing with toon material
+                      </a>
+                    </li>
+                  </ul>
+
+                  <Link
+                    href="#intro"
+                    withIcon={true}
+                    class="notebook__page__front__link"
+                  >
+                    <ChevronLeft width={32} height={32} stroke="currentColor" />
+
+                    <span>Back to intro</span>
+                  </Link>
+
+                  <Link
+                    href="#chapter1-2"
+                    withIcon={true}
+                    class="notebook__page__front__link"
+                  >
+                    <ChevronLeft width={32} height={32} stroke="currentColor" />
+
+                    <span>Go to chapter 1 part 2</span>
+                  </Link>
+                </Description>
+              </div>
+            </section>
+
+            <section id="chapter1-2" class="notebook__page notebook__page--1">
+              <div class="notebook__page__back squared-paper"></div>
+              <div class="notebook__page__front squared-paper">
+                <Description title="Chapter 1 : Basics (part 2)">
+                  <ul>
+                    <li>
+                      <a href="/threejs-journey-projects/chapter1/playing-with-matcap-material">
+                        Playing with matcap material
+                      </a>
+                    </li>
+                    <li>
+                      <a href="/threejs-journey-projects/chapter1/eye-see-you">
+                        Eye see you
+                      </a>
+                    </li>
+                    <li>
+                      <a href="/threejs-journey-projects/chapter1/text-scene">
+                        Text scene
+                      </a>
+                    </li>
+                  </ul>
+
+                  <Link
+                    href="#intro"
+                    withIcon={true}
+                    class="notebook__page__front__link"
+                  >
+                    <ChevronLeft width={32} height={32} stroke="currentColor" />
+
+                    <span>Back to intro</span>
+                  </Link>
+
+                  <Link
+                    href="#chapter1-1"
+                    withIcon={true}
+                    class="notebook__page__front__link"
+                  >
+                    <ChevronLeft width={32} height={32} stroke="currentColor" />
+
+                    <span>Back to chapter 1 part 1</span>
+                  </Link>
+                </Description>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <div class="desk__side desk__side--left">
+          <div class="desk__side__leg"></div>
+        </div>
+
+        <div class="desk__side desk__side--right">
+          <div class="desk__side__leg"></div>
+        </div>
+      </div>
     </div>
-  </section>
+  </div>
 </Layout>
 
 <style>
-  .page {
-    width: fit-content;
-    padding: 2rem;
-    margin-block-start: 2rem;
-    margin-inline-start: 2rem;
+  .scene-wrapper {
+    --shadow-color: rgb(39, 25, 42);
+    --cast-shadow-color: color-mix(
+      in srgb,
+      transparent,
+      var(--shadow-color) 15%
+    );
+    --notebook-width: 100vw;
+    --notebook-height: 100vh;
+
+    width: 100%;
+    height: 100vh;
+    overflow: clip;
+    perspective: 1200px;
+  }
+
+  @media screen and (orientation: landscape) {
+    .scene-wrapper {
+      --notebook-width: 50vw;
+    }
+  }
+
+  .scene {
+    --walls-color: #3272ab;
+    --walls-height: calc(var(--notebook-height) * 7);
+
+    width: calc(var(--notebook-width) * 10);
+    height: calc(var(--notebook-height) * 8);
+    position: relative;
+    background-color: #e1dfdf;
+    transform-style: preserve-3d;
+    translate: calc(var(--notebook-width) * -5.25)
+      calc(var(--notebook-height) * -0.6) calc(var(--notebook-width) * -2.25);
+    transition:
+      translate 4s 0.7s ease-in-out,
+      rotate 3.5s 0.7s ease-in-out;
+
+    @starting-style {
+      translate: -7% -14% -2500px;
+      rotate: 0.6 0.3 -0.4 90deg;
+    }
+  }
+
+  @media screen and (orientation: landscape) {
+    .scene {
+      translate: calc(var(--notebook-width) * -4.25)
+        calc(var(--notebook-height) * -0.6) calc(var(--notebook-width) * -2.25);
+
+      @starting-style {
+        translate: -7% -14% -2500px;
+        rotate: 0.6 0.3 -0.4 90deg;
+      }
+    }
+  }
+
+  .scene::before,
+  .scene::after {
+    content: '';
+    display: block;
+    position: absolute;
+    background-color: color-mix(
+      in srgb,
+      var(--walls-color),
+      var(--shadow-color) var(--shadow-ratio)
+    );
+  }
+
+  .scene::before {
+    --shadow-ratio: 10%;
+
+    width: 100%;
+    height: var(--walls-height);
+    rotate: x 90deg;
+    transform-origin: top left;
+  }
+
+  .scene::after {
+    --shadow-ratio: 25%;
+
+    width: var(--walls-height);
+    height: 100%;
+    right: 0;
+    rotate: y 90deg;
+    transform-origin: bottom right;
+  }
+
+  /*
+    Desk
+  */
+
+  .desk {
+    --board-thickness: calc(var(--notebook-width) * 0.08);
+
+    width: calc(var(--notebook-width) * 4.5);
+    height: calc(var(--notebook-height) * 1.75);
+    position: absolute;
+    right: calc(var(--notebook-width) * 2);
+    transform-style: preserve-3d;
+    translate: 0 0 calc(var(--notebook-width) * 2.25);
+  }
+
+  .desk::before,
+  .desk::after {
+    content: '';
+    width: 100%;
+    position: absolute;
+    background: color-mix(in srgb, transparent, var(--shadow-color) 20%);
+  }
+
+  .desk::before {
+    height: 100%;
+    translate: 0 0 calc(var(--notebook-width) * -2.25);
+  }
+
+  .desk::after {
+    height: calc(var(--notebook-width) * 2.25);
+    transform-origin: top;
+    rotate: x -90deg;
+  }
+
+  .desk__top {
+    --main-color: #f2bc82;
+
+    display: grid;
+    grid-template-rows: 1fr var(--notebook-height) calc(
+        var(--notebook-height) * 0.05
+      );
+    grid-template-columns: 1fr var(--notebook-width) 1fr;
+    grid-template-areas:
+      'plant tools tools'
+      'stickers notebook .'
+      '. . .';
+    grid-gap: calc(var(--notebook-height) * 0.1);
+    position: absolute;
+    inset: 0;
+    background-color: var(--main-color);
+    transform-style: preserve-3d;
+  }
+
+  .desk__top::before,
+  .desk__top::after {
+    content: '';
+    display: block;
+    position: absolute;
+    transform-origin: top left;
+  }
+
+  .desk__top::before {
+    width: var(--board-thickness);
+    height: 100%;
+    rotate: y 90deg;
+    background-color: color-mix(
+      in srgb,
+      var(--main-color),
+      var(--shadow-color) 20%
+    );
+  }
+
+  .desk__top::after {
+    width: 100%;
+    height: var(--board-thickness);
+    top: 100%;
+    rotate: x -90deg;
+    background-color: color-mix(
+      in srgb,
+      var(--main-color),
+      var(--shadow-color) 40%
+    );
+  }
+
+  .desk__side {
+    --main-color: #454545;
+    --top-bar-height: calc(var(--notebook-width) * 0.14);
+    --bottom-bar-height: calc(var(--notebook-width) * 0.08);
+    --leg-thickness: calc(var(--notebook-width) * 0.2);
+
+    width: calc(var(--notebook-width) * 2.25);
+    height: calc(100% - var(--board-thickness));
+    position: absolute;
+    background:
+      linear-gradient(to bottom, var(--main-color), var(--main-color)),
+      linear-gradient(to bottom, var(--main-color), var(--main-color));
+    background-size:
+      var(--top-bar-height) 100%,
+      var(--bottom-bar-height) 100%;
+    background-position-x: left, right;
+    background-repeat: no-repeat;
+    transform-origin: top left;
+    rotate: y 90deg;
+    transform-style: preserve-3d;
+  }
+
+  .desk__side::before,
+  .desk__side::after {
+    content: '';
+    display: block;
+    position: absolute;
+  }
+
+  .desk__side::before {
+    --bg-color: color-mix(in srgb, var(--main-color), var(--shadow-color) 40%);
+
+    width: 100%;
+    height: var(--leg-thickness);
+    top: 100%;
+    background:
+      linear-gradient(to bottom, var(--bg-color), var(--bg-color)),
+      linear-gradient(to bottom, var(--bg-color), var(--bg-color));
+    background-size:
+      var(--top-bar-height) 100%,
+      var(--bottom-bar-height) 100%;
+    background-position-x: left, right;
+    background-repeat: no-repeat;
+    transform-origin: top left;
+    rotate: x 90deg;
+  }
+
+  .desk__side::after {
+    width: var(--leg-thickness);
+    height: 100%;
+    right: var(--bottom-bar-height);
+    z-index: -1;
+    background: color-mix(in srgb, var(--main-color), var(--shadow-color) 60%);
+    transform-origin: top right;
+    rotate: y 90deg;
+  }
+
+  .desk__side__leg {
+    width: calc(100% - (var(--top-bar-height) + var(--bottom-bar-height)));
+    height: calc(var(--leg-thickness) * 0.5);
+    position: absolute;
+    top: calc(50% - var(--leg-thickness) * 0.25);
+    left: var(--top-bar-height);
+    background: var(--main-color);
+    transform-style: preserve-3d;
+  }
+
+  .desk__side__leg::before {
+    content: '';
+    display: block;
+    width: 100%;
+    height: var(--leg-thickness);
+    position: absolute;
+    top: 100%;
+    background: color-mix(in srgb, var(--main-color), var(--shadow-color) 90%);
+    transform-origin: top left;
+    rotate: x 90deg;
+  }
+
+  .desk__side--left {
+    left: calc(var(--leg-thickness) * 0.5);
+  }
+
+  .desk__side--right {
+    left: calc(100% - calc(var(--leg-thickness) * 0.5) - var(--leg-thickness));
+  }
+
+  /*
+    Plant
+  */
+  .plant {
+    --width: calc(var(--notebook-height) * 0.3);
+    --height: calc(var(--notebook-height) * 0.3);
+    --sides-thickness: calc(var(--notebook-height) * 0.01);
+    --inner-sides-height: calc(var(--notebook-height) * 0.04);
+
+    width: var(--width);
+    aspect-ratio: 1;
+    grid-area: plant;
+    align-self: center;
+    justify-self: center;
+    position: relative;
+    transform-style: preserve-3d;
+  }
+
+  .plant::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 0;
+    bottom: -50%;
+    left: 0;
+    background: linear-gradient(
+      to bottom,
+      var(--cast-shadow-color) 30%,
+      transparent
+    );
+  }
+
+  .plant__pot {
+    --main-color: #d3fff9;
+
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+    place-items: center;
+    position: absolute;
+    transform-style: preserve-3d;
+  }
+
+  .plant__pot--outer {
+    --radius: calc(var(--width) * 0.5);
+
+    inset: 0;
+  }
+
+  .plant__pot--inner {
+    --radius: calc(var(--width) * 0.5 - var(--sides-thickness));
+
+    inset: var(--sides-thickness);
+    translate: 0 0 calc(var(--height) - var(--inner-sides-height));
+  }
+
+  .plant__pot__side {
+    --angle: calc((sibling-index() - 1) * 45deg);
+    --side-color: color-mix(
+      in srgb,
+      var(--main-color),
+      var(--shadow-color) calc(1% * var(--shadow-ratio))
+    );
+    --thickness-color: color-mix(
+      in srgb,
+      var(--main-color),
+      var(--shadow-color) calc(0.4% * var(--shadow-ratio))
+    );
+
+    width: calc(0.82843 * 50%);
+    height: 0;
+    grid-area: 1/1/-1/-1;
+    translate: calc(cos(var(--angle) - 90deg) * var(--radius))
+      calc(sin((var(--angle) + 90deg) * -1) * var(--radius));
+    rotate: z var(--angle);
+    transform-style: preserve-3d;
+  }
+
+  .plant__pot--outer .plant__pot__side--t,
+  .plant__pot--outer .plant__pot__side--tr,
+  .plant__pot--outer .plant__pot__side--tl {
+    --shadow-ratio: 0;
+  }
+
+  .plant__pot--outer .plant__pot__side--l,
+  .plant__pot--outer .plant__pot__side--r {
+    --shadow-ratio: 5;
+  }
+
+  .plant__pot--outer .plant__pot__side--bl,
+  .plant__pot--outer .plant__pot__side--br {
+    --shadow-ratio: 10;
+  }
+
+  .plant__pot--outer .plant__pot__side--b {
+    --shadow-ratio: 20;
+  }
+
+  .plant__pot--inner .plant__pot__side--t {
+    --shadow-ratio: 50;
+  }
+
+  .plant__pot--inner .plant__pot__side--tr,
+  .plant__pot--inner .plant__pot__side--tl {
+    --shadow-ratio: 40;
+  }
+
+  .plant__pot--inner .plant__pot__side--l,
+  .plant__pot--inner .plant__pot__side--r {
+    --shadow-ratio: 30;
+  }
+
+  .plant__pot--inner .plant__pot__side--bl,
+  .plant__pot--inner .plant__pot__side--br {
+    --shadow-ratio: 25;
+  }
+
+  .plant__pot--inner .plant__pot__side--b {
+    --shadow-ratio: 15;
+  }
+
+  .plant__pot--outer .plant__pot__side::before,
+  .plant__pot--outer .plant__pot__side::after,
+  .plant__pot--inner .plant__pot__side::before {
+    content: '';
+    display: block;
+    position: absolute;
+    width: 100%;
+  }
+
+  .plant__pot--outer .plant__pot__side::before {
+    height: var(--height);
+    background-color: var(--side-color);
+    box-shadow: 0 0 1px 0 var(--main-color);
+    transform-origin: top;
+    rotate: x 90deg;
+  }
+
+  .plant__pot--outer .plant__pot__side::after {
+    height: var(--sides-thickness);
+    background-color: var(--thickness-color);
+    translate: 0 0 var(--height);
+  }
+
+  .plant__pot--inner .plant__pot__side::before {
+    height: var(--inner-sides-height);
+    background-color: var(--side-color);
+    transform-origin: top;
+    rotate: x 90deg;
+  }
+
+  .plant__soil {
+    position: absolute;
+    inset: calc(var(--sides-thickness) - 1px);
+    background: #501a14;
+    clip-path: polygon(
+      30% 0%,
+      70% 0%,
+      100% 30%,
+      100% 70%,
+      70% 100%,
+      30% 100%,
+      0% 70%,
+      0% 30%
+    );
+    translate: 0 0 calc(var(--height) - var(--inner-sides-height));
+  }
+
+  .plant__leave {
+    --leave-width: calc(var(--notebook-height) * var(--width-ratio));
+    --leave-base-height: calc(
+      var(--notebook-height) * var(--base-height-ratio)
+    );
+    --leave-tip-height: calc(var(--notebook-height) * var(--tip-height-ratio));
+    --pos-x: calc(var(--width) * var(--pos-x-ratio));
+    --pos-y: calc(var(--width) * var(--pos-y-ratio));
+
+    width: var(--leave-width);
+    height: 0;
+    position: absolute;
+    top: var(--pos-y);
+    left: var(--pos-x);
+    translate: 0 0 calc(var(--height) - var(--inner-sides-height));
+    rotate: 1 0.05 -0.05 90deg;
+    transform-style: preserve-3d;
+  }
+
+  .plant__leave::before,
+  .plant__leave::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(
+        to right,
+        color-mix(
+          in srgb,
+          transparent,
+          var(--shadow-color) calc(1% * var(--leave-shadow-ratio))
+        )
+      ),
+      linear-gradient(
+        to right,
+        transparent 49%,
+        #fff 49%,
+        #fff 51%,
+        transparent 51%
+      ),
+      #77df4e;
+    background-repeat: no-repeat;
+    rotate: y var(--leave-angle);
+  }
+
+  .plant__leave::before {
+    height: var(--leave-base-height);
+    clip-path: polygon(6% 0%, 94% 0%, 100% 100%, 0% 100%);
+  }
+
+  .plant__leave::after {
+    height: var(--leave-tip-height);
+    translate: 0 calc(var(--leave-base-height) - 1px) 0;
+    clip-path: polygon(50% 100%, 100% 0%, 0% 0%);
+    background-size:
+      100% 100%,
+      100% 60%,
+      100% 100%;
+  }
+
+  .plant__leave--1 {
+    --width-ratio: 0.14;
+    --base-height-ratio: 0.16;
+    --tip-height-ratio: 0.28;
+    --pos-x-ratio: 0.1;
+    --pos-y-ratio: 0.75;
+    --leave-angle: 25deg;
+    --leave-shadow-ratio: 10;
+  }
+
+  .plant__leave--2 {
+    --width-ratio: 0.07;
+    --base-height-ratio: 0.08;
+    --tip-height-ratio: 0.18;
+    --pos-x-ratio: 0.45;
+    --pos-y-ratio: 0.65;
+    --leave-angle: -10deg;
+    --leave-shadow-ratio: 16;
+  }
+
+  .plant__leave--3 {
+    --width-ratio: 0.11;
+    --base-height-ratio: 0.13;
+    --tip-height-ratio: 0.2;
+    --pos-x-ratio: 0.6;
+    --pos-y-ratio: 0.6;
+    --leave-angle: 115deg;
+    --leave-shadow-ratio: 2;
+  }
+
+  .plant__leave--4 {
+    --width-ratio: 0.08;
+    --base-height-ratio: 0.12;
+    --tip-height-ratio: 0.2;
+    --pos-x-ratio: 0.5;
+    --pos-y-ratio: 0.3;
+    --leave-angle: 15deg;
+    --leave-shadow-ratio: 0;
+  }
+
+  .plant__leave--5 {
+    --width-ratio: 0.06;
+    --base-height-ratio: 0.06;
+    --tip-height-ratio: 0.1;
+    --pos-x-ratio: 0.3;
+    --pos-y-ratio: 0.35;
+    --leave-angle: -30deg;
+    --leave-shadow-ratio: 5;
+  }
+
+  .plant__leave--6 {
+    --width-ratio: 0.08;
+    --base-height-ratio: 0.08;
+    --tip-height-ratio: 0.1;
+    --pos-x-ratio: 0.1;
+    --pos-y-ratio: 0.5;
+    --leave-angle: -101deg;
+    --leave-shadow-ratio: 12;
+  }
+
+  .plant__leave--7 {
+    --width-ratio: 0.05;
+    --base-height-ratio: 0.08;
+    --tip-height-ratio: 0.12;
+    --pos-x-ratio: 0.35;
+    --pos-y-ratio: 0.55;
+    --leave-angle: 50deg;
+    --leave-shadow-ratio: 25;
+  }
+
+  .plant__leave--8 {
+    --width-ratio: 0.05;
+    --base-height-ratio: 0.06;
+    --tip-height-ratio: 0.1;
+    --pos-x-ratio: 0.5;
+    --pos-y-ratio: 0.45;
+    --leave-angle: 15deg;
+    --leave-shadow-ratio: 30;
+  }
+
+  /*
+    Pencil
+  */
+
+  .pencil {
+    --pencil-side-width: calc(var(--notebook-height) * 0.016);
+
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+    grid-area: tools;
+    align-self: end;
+    width: calc(var(--notebook-height) * 0.6);
+    height: var(--pencil-side-width);
+    position: relative;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    rotate: z -6deg;
+    translate: 0 calc(var(--notebook-height) * 0.06);
+  }
+
+  .pencil::before {
+    content: '';
+    position: absolute;
+    top: calc(var(--pencil-side-width) * 0.33);
+    right: 0;
+    bottom: calc(var(--pencil-side-width) * -1);
+    left: calc(var(--notebook-height) * -0.05);
+    background-color: var(--cast-shadow-color);
+    clip-path: polygon(
+      calc(var(--notebook-height) * 0.05) 0%,
+      100% 0%,
+      100% 100%,
+      calc(var(--notebook-height) * 0.05) 100%,
+      0% 60%
+    );
+  }
+
+  .pencil__side {
+    --main-color: #fffa00;
+    --shadow-gradient: linear-gradient(
+      to right,
+      color-mix(
+        in srgb,
+        transparent,
+        var(--shadow-color) calc(1% * var(--shadow-ratio, 0))
+      )
+    );
+
+    grid-area: 1/1/-1/-1;
+    position: relative;
+    background:
+      var(--shadow-gradient),
+      linear-gradient(
+        to left,
+        #cf75a8 4%,
+        #797383 4%,
+        #797383 10%,
+        transparent 10%
+      ),
+      var(--main-color);
+    box-shadow: 0 0 1px 0 var(--main-color);
+    transform-style: preserve-3d;
+  }
+
+  .pencil__side--t,
+  .pencil__side--tr,
+  .pencil__side--tl {
+    translate: 0 0 calc(var(--pencil-side-width) * sqrt(3));
+  }
+
+  .pencil__side--tr,
+  .pencil__side--br {
+    transform-origin: bottom left;
+  }
+
+  .pencil__side--tl,
+  .pencil__side--bl {
+    transform-origin: top right;
+  }
+
+  .pencil__side--tl,
+  .pencil__side--br {
+    rotate: x -120deg;
+  }
+
+  .pencil__side--tr,
+  .pencil__side--bl {
+    --shadow-ratio: 20;
+
+    rotate: x 120deg;
+  }
+
+  .pencil__side--br {
+    --shadow-ratio: 30;
+  }
+
+  .pencil__side::before {
+    content: '';
+    display: block;
+    position: absolute;
+    right: 100%;
+    width: calc(var(--notebook-height) * 0.06);
+    height: var(--pencil-side-width);
+    background:
+      var(--shadow-gradient),
+      linear-gradient(to right, #110f13 33%, #cf957b 33%);
+    clip-path: polygon(100% 0%, 100% 100%, 0% 50%);
+    transform-origin: right center;
+  }
+
+  .pencil__side--t::before,
+  .pencil__side--bl::before,
+  .pencil__side--br::before {
+    rotate: y -13deg;
+  }
+
+  .pencil__side--b::before,
+  .pencil__side--tl::before,
+  .pencil__side--tr::before {
+    rotate: y 13deg;
+  }
+
+  /*
+    Rubber
+  */
+
+  .rubber {
+    --soft-color: #d4677f;
+    --hard-color: #5591c9;
+    --main-gradient: linear-gradient(
+      to right,
+      var(--soft-color) 70%,
+      var(--hard-color) 70%
+    );
+    --height: calc(var(--notebook-height) * 0.07);
+    --thickness: calc(var(--notebook-height) * 0.02);
+
+    grid-area: tools;
+    justify-self: start;
+    align-self: end;
+    width: calc(var(--notebook-height) * 0.18);
+    height: var(--height);
+    position: relative;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    rotate: z 10deg;
+    translate: calc(var(--notebook-height) * 0.15)
+      calc(var(--notebook-height) * -0.1);
+  }
+
+  .rubber::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: calc(var(--thickness) * -1);
+    bottom: calc(var(--thickness) * -0.8);
+    left: 0;
+    background-color: var(--cast-shadow-color);
+    clip-path: polygon(
+      0% 0%,
+      100% 0%,
+      100% 100%,
+      var(--thickness) 100%,
+      0% var(--height)
+    );
+  }
+
+  .rubber__top,
+  .rubber__bottom {
+    --gradient:
+      linear-gradient(
+        to right,
+        color-mix(
+          in srgb,
+          transparent,
+          var(--shadow-color) calc(1% * var(--shadow-ratio))
+        )
+      ),
+      var(--main-gradient);
+
+    display: flex;
+    justify-content: space-between;
+    position: absolute;
+    inset: 0;
+    background: var(--main-gradient);
+    transform-style: preserve-3d;
+  }
+
+  .rubber__top {
+    flex-direction: column;
+    translate: var(--thickness) 0 var(--thickness);
+  }
+
+  .rubber__top::before,
+  .rubber__top::after,
+  .rubber__bottom::before,
+  .rubber__bottom::after {
+    content: '';
+    display: block;
+  }
+
+  .rubber__top::before,
+  .rubber__top::after {
+    width: 100%;
+    height: var(--thickness);
+  }
+
+  .rubber__top::before {
+    background: var(--gradient);
+    transform-origin: top left;
+    rotate: x -90deg;
+    transform: skewX(-45deg);
+  }
+
+  .rubber__top::after {
+    background:
+      linear-gradient(
+        to right,
+        color-mix(in srgb, transparent, var(--shadow-color) 30%)
+      ),
+      var(--main-gradient);
+    transform-origin: bottom right;
+    rotate: x 90deg;
+    transform: skewX(45deg);
+  }
+
+  .rubber__bottom::before,
+  .rubber__bottom::after {
+    background:
+      linear-gradient(
+        to right,
+        color-mix(in srgb, transparent, var(--shadow-color) 10%)
+      ),
+      var(--part-color);
+    height: 100%;
+    width: calc(sqrt(pow(0.02, 2) + pow(0.02, 2)) * var(--notebook-height));
+  }
+
+  .rubber__bottom::before {
+    --part-color: var(--soft-color);
+    transform-origin: top left;
+    rotate: y -45deg;
+  }
+
+  .rubber__bottom::after {
+    --part-color: var(--hard-color);
+    transform-origin: top right;
+    rotate: y 135deg;
+  }
+
+  /*
+    Stickers
+  */
+
+  .sticker {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(var(--notebook-height) * 0.2);
+    aspect-ratio: 1;
+    grid-area: stickers;
+    align-self: center;
+    justify-self: end;
+    background-color: #fff;
+  }
+
+  .sticker--three-js {
+    width: calc(var(--notebook-height) * 0.24);
+    padding: calc(var(--notebook-height) * 0.025)
+      calc(var(--notebook-height) * 0.03) calc(var(--notebook-height) * 0.03)
+      calc(var(--notebook-height) * 0.025);
+    clip-path: polygon(28% 100%, 100% 28%, 0% 0%);
+    translate: 0 -20%;
+    rotate: z -2deg;
+  }
+
+  .sticker--js {
+    padding: calc(var(--notebook-height) * 0.01);
+    translate: -180% -160%;
+    position: relative;
+    z-index: 1;
+    rotate: z -10deg;
+  }
+
+  .sticker--ts {
+    padding: calc(var(--notebook-height) * 0.01);
+    translate: -135% -90%;
+    rotate: z 3deg;
+  }
+
+  :is(.sticker--html, .sticker--css) {
+    padding: calc(var(--notebook-height) * 0.035);
+    border-radius: 50%;
+    overflow: clip;
+  }
+
+  .sticker--html {
+    translate: -60% 100%;
+    rotate: z -8deg;
+  }
+
+  .sticker--css {
+    translate: -10% 160%;
+    rotate: z 5deg;
+  }
+
+  .sticker__logo {
+    width: 100%;
+    height: auto;
+  }
+
+  :is(.sticker--html, .sticker--css) .sticker__logo {
+    translate: 0 3%;
+  }
+
+  /*
+    Notebook
+  */
+
+  .notebook {
+    --thickness: calc(var(--notebook-height) * 0.015);
+
+    display: grid;
+    grid-template-columns: 1fr calc(var(--notebook-height) * 0.025);
+    grid-template-rows: calc(var(--notebook-height) * 0.018) 1fr calc(
+        var(--notebook-height) * 0.018
+      );
+    grid-area: notebook;
+    position: relative;
+    z-index: 1;
+    background-color: var(--color-threejs-journey-base);
+    transform-style: preserve-3d;
+  }
+
+  .notebook__cover,
+  .notebook__page {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+    grid-area: 1/1/-1/-1;
+    z-index: calc(sibling-count() - sibling-index());
+    pointer-events: none;
+    transform-style: preserve-3d;
+  }
+
+  .notebook__cover {
+    grid-area: 1/1/-1/-1;
+    translate: 0 0 0;
+    transition: translate 0.5s 5s;
+
+    @starting-style {
+      translate: 0 0 var(--thickness);
+    }
+  }
+
+  .notebook__page,
+  .notebook__fake-pages {
+    grid-area: 2/1/3/2;
+  }
+
+  .notebook__side {
+    content: '';
+    width: var(--thickness);
+    height: 100%;
+    position: absolute;
+    background-color: var(--color-threejs-journey-base);
+    transform-origin: left;
+    rotate: y -90deg;
+  }
+
+  .notebook__fake-pages {
+    --main-color: var(--color-primary-shade-1);
+
+    background: var(--main-color);
+    box-shadow: calc(var(--notebook-height) * 0.002)
+      calc(var(--notebook-height) * 0.004) 0
+      calc(var(--notebook-height) * 0.004)
+      color-mix(in srgb, transparent, var(--shadow-color) 30%);
+    translate: 0 0 calc(var(--thickness) - 0.01);
+    transform-style: preserve-3d;
+  }
+
+  .notebook__fake-pages::before,
+  .notebook__fake-pages::after {
+    content: '';
+    position: absolute;
+    background: linear-gradient(
+      to right,
+      color-mix(
+        in srgb,
+        var(--main-color),
+        var(--shadow-color) calc(1% * var(--shadow-ratio, 0))
+      )
+    );
+  }
+
+  .notebook__fake-pages::before {
+    --shadow-ratio: 10;
+
+    top: 0;
+    left: 100%;
+    right: calc(var(--notebook-height) * -0.014);
+    bottom: 0;
+    transform-origin: left;
+    rotate: y 90deg;
+  }
+
+  .notebook__fake-pages::after {
+    --shadow-ratio: 20;
+
+    top: 100%;
+    left: 0;
+    right: 0;
+    bottom: calc(var(--notebook-height) * -0.014);
+    transform-origin: top;
+    rotate: x -90deg;
+  }
+
+  .notebook__cover__front,
+  .notebook__page__front,
+  .notebook__cover__back,
+  .notebook__page__back {
+    grid-area: 1/1/-1/-1;
+    position: relative;
+    transform-origin: left center;
+  }
+
+  .notebook__cover__front,
+  .notebook__cover__back {
+    color: var(--color-threejs-journey-reverse);
+    background: var(--color-threejs-journey-base);
+    overflow: clip;
+    rotate: y -180deg;
+    transition: rotate 2s 4.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+
+    @starting-style {
+      rotate: y 0deg;
+    }
+  }
+
+  .notebook__cover__back::before {
+    content: '';
+    position: absolute;
+    inset: calc(var(--notebook-height) * 0.018)
+      calc(var(--notebook-height) * 0.025) calc(var(--notebook-height) * 0.018)
+      0;
+    background:
+      linear-gradient(
+        to right,
+        color-mix(in srgb, transparent, var(--shadow-color) 15%)
+          calc(var(--squared-paper-unit) * 0.15),
+        transparent calc(var(--squared-paper-unit) * 0.25)
+      ),
+      #dddcd4;
+  }
+
+  .notebook__cover__front,
+  .notebook__page__front {
+    backface-visibility: hidden;
+  }
+
+  .notebook__cover__front {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    padding: 4rem 2rem 6rem 2rem;
+    text-align: center;
+    font-size: var(--font-size-xl);
+    line-height: var(--line-height-xl);
+  }
+
+  .notebook__page__front {
+    display: flex;
+    flex-direction: column;
+    padding: var(--squared-paper-unit);
+  }
+
+  .notebook__cover__front__logo {
+    width: 60%;
+    fill: currentColor;
+  }
+
+  .notebook__page__front::after,
+  .notebook__page__back::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to right,
+      color-mix(in srgb, transparent, var(--shadow-color) 15%)
+        calc(var(--squared-paper-unit) * 0.15),
+      transparent calc(var(--squared-paper-unit) * 0.25)
+    );
+    mix-blend-mode: multiply;
+    pointer-events: none;
+  }
+
+  .notebook__page__front__link {
+    margin-block-start: calc(var(--squared-paper-unit) + 1.125rem);
   }
 
   ul {
@@ -61,15 +1320,27 @@ import Layout from '../layouts/Layout.astro'
     list-style-type: none;
   }
 
-  .chapter-title {
-    padding-block: 1rem;
-    font-size: 2.5rem;
-    line-height: 4rem;
+  /*
+    Page turning logics
+  */
+  .notebook:has(.notebook__page:target) .notebook__cover {
+    z-index: 0;
   }
 
-  .chapter-text {
-    padding-block-start: 0.5rem;
-    font-size: 1.125rem;
-    line-height: 2rem;
+  :is(.notebook__page__back, .notebook__page__front) {
+    rotate: y -180deg;
+    transition: rotate 2s cubic-bezier(0.645, 0.045, 0.355, 1);
+  }
+
+  .notebook:not(:has(.notebook__page:target)) .notebook__page,
+  .notebook__page:target {
+    pointer-events: auto;
+  }
+
+  .notebook:not(:has(.notebook__page:target))
+    :is(.notebook__page__back, .notebook__page__front),
+  :is(.notebook__page:target, .notebook__page:target ~ .notebook__page)
+    :is(.notebook__page__back, .notebook__page__front) {
+    rotate: y 0deg;
   }
 </style>
