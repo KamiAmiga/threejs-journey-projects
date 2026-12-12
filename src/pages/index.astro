@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro'
+import ThreeJSJourneyLogo from '../assets/threejs-journey-logo.svg'
 import ThreeJSLogo from '../assets/threejs-logo.svg'
 import JSLogo from '../assets/javascript-logo.svg'
 import TSLogo from '../assets/typescript-logo.svg'
@@ -217,7 +218,7 @@ const notebookPages = () => {
             <div class="notebook__cover">
               <div class="notebook__cover__back"></div>
               <div class="notebook__cover__front" aria-hidden="true">
-                <ThreeJSLogo class="notebook__cover__front__logo" />
+                <ThreeJSJourneyLogo class="notebook__cover__front__logo" />
 
                 <div>My journey with three.js journey</div>
               </div>
@@ -1169,7 +1170,7 @@ const notebookPages = () => {
   */
 
   .notebook {
-    --thickness: calc(var(--notebook-height) * 0.015);
+    --thickness: calc(var(--notebook-height) * 0.025);
 
     display: grid;
     grid-template-columns: 1fr calc(var(--notebook-height) * 0.025);
@@ -1289,6 +1290,43 @@ const notebookPages = () => {
     }
   }
 
+  .notebook__cover__front,
+  .notebook__page__front {
+    backface-visibility: hidden;
+  }
+
+  .notebook__cover__front {
+    --font-size: 2.5rem;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: end;
+    gap: calc(var(--font-size) * 1.5);
+    padding: calc(var(--font-size) * 2) var(--font-size)
+      calc(var(--font-size) * 2.5) var(--font-size);
+    text-align: center;
+    font-size: var(--font-size);
+  }
+
+  @media screen and (width >= 40rem) {
+    .notebook__cover__front {
+      --font-size: 3rem;
+    }
+  }
+
+  .notebook__page__front {
+    display: flex;
+    flex-direction: column;
+    padding: var(--squared-paper-unit);
+  }
+
+  .notebook__cover__front__logo {
+    width: 50%;
+    max-height: calc(var(--font-size) * 6);
+    fill: currentColor;
+  }
+
   .notebook__cover__back::before {
     content: '';
     position: absolute;
@@ -1303,33 +1341,6 @@ const notebookPages = () => {
         transparent calc(var(--squared-paper-unit) * 0.25)
       ),
       #dddcd4;
-  }
-
-  .notebook__cover__front,
-  .notebook__page__front {
-    backface-visibility: hidden;
-  }
-
-  .notebook__cover__front {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2rem;
-    padding: 4rem 2rem 6rem 2rem;
-    text-align: center;
-    font-size: var(--font-size-xl);
-    line-height: var(--line-height-xl);
-  }
-
-  .notebook__page__front {
-    display: flex;
-    flex-direction: column;
-    padding: var(--squared-paper-unit);
-  }
-
-  .notebook__cover__front__logo {
-    width: 60%;
-    fill: currentColor;
   }
 
   .notebook__page__front::after,
