@@ -20,10 +20,11 @@ const { class: className, title, ...rest } = Astro.props
     <Link
       href="#project-desc"
       class="project-page__navigation project-page__navigation--to-desc"
-      withIcon={true}
     >
-      <span class="project-page__navigation__label">Show description </span>
+      <Fragment slot="label">Show description</Fragment>
+
       <ArrowCircleDown
+        slot="icon-end"
         width={32}
         height={32}
         stroke="currentColor"
@@ -45,16 +46,16 @@ const { class: className, title, ...rest } = Astro.props
       <Link
         href="#threejs-canvas"
         class="project-page__navigation project-page__navigation--to-canvas"
-        withIcon={true}
       >
         <ArrowCircleUp
+          slot="icon-start"
           width={32}
           height={32}
           stroke="currentColor"
           class="project-page__navigation__icon"
         />
 
-        <span class="project-page__navigation__label"> Hide description </span>
+        <Fragment slot="label">Hide description</Fragment>
       </Link>
 
       <Link
@@ -63,13 +64,14 @@ const { class: className, title, ...rest } = Astro.props
         withIcon={true}
       >
         <ChevronLeft
+          slot="icon-start"
           width={32}
           height={32}
           stroke="currentColor"
           class="project-page__navigation__icon"
         />
 
-        <span class="project-page__navigation__label"> Back to chapters </span>
+        <Fragment slot="label">Back to chapters</Fragment>
       </Link>
     </div>
   </div>

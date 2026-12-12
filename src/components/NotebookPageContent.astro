@@ -76,37 +76,50 @@ const generateNavLinkLabel = (
       {prevLink?.chapter && prevLink?.part && (
         <Link
           href={`#chapter${prevLink.chapter}-${prevLink.part}`}
-          withIcon={true}
           class="notebook__page__front__link"
         >
-          <ChevronLeft width={32} height={32} stroke="currentColor" />
+          <ChevronLeft
+            slot="icon-start"
+            width={32}
+            height={32}
+            stroke="currentColor"
+          />
 
-          <span>
+          <Fragment slot="label">
             {generateNavLinkLabel('prev', prevLink.chapter, prevLink.part)}
-          </span>
+          </Fragment>
         </Link>
       )}
 
       {nextLink?.chapter && nextLink?.part && (
         <Link
           href={`#chapter${nextLink.chapter}-${nextLink.part}`}
-          withIcon={true}
           class="notebook__page__front__link"
         >
-          <span>
+          <Fragment slot="label">
             {generateNavLinkLabel('next', nextLink.chapter, nextLink.part)}
-          </span>
+          </Fragment>
 
-          <ChevronRight width={32} height={32} stroke="currentColor" />
+          <ChevronRight
+            slot="icon-end"
+            width={32}
+            height={32}
+            stroke="currentColor"
+          />
         </Link>
       )}
     </div>
 
     {currentChapter && (
-      <Link href="#intro" withIcon={true} class="notebook__page__front__link">
-        <ChevronLeft width={32} height={32} stroke="currentColor" />
+      <Link href="#intro" class="notebook__page__front__link">
+        <ChevronLeft
+          slot="icon-start"
+          width={32}
+          height={32}
+          stroke="currentColor"
+        />
 
-        <span>Back to intro</span>
+        <Fragment slot="label">Back to intro</Fragment>
       </Link>
     )}
   </div>
