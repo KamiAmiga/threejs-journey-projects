@@ -309,6 +309,11 @@ const notebookPages = () => {
   .scene {
     --walls-color: #3272ab;
     --walls-height: calc(var(--notebook-height) * 7);
+    --transition-delay: 0.7s;
+    --rotate-duration: 3.5s;
+    --translate-duration: 4s;
+    --notebook-cover-translate-delay: 1s;
+    --notebook-cover-rotate-delay: 0.1s;
 
     width: calc(var(--notebook-width) * 10);
     height: calc(var(--notebook-height) * 8);
@@ -318,13 +323,21 @@ const notebookPages = () => {
     translate: calc(var(--notebook-width) * -5.25)
       calc(var(--notebook-height) * -0.6) calc(var(--notebook-width) * -2.25);
     transition:
-      translate 4s 0.7s ease-in-out,
-      rotate 3.5s 0.7s ease-in-out;
+      translate var(--translate-duration) var(--transition-delay) ease-in-out,
+      rotate var(--rotate-duration) var(--transition-delay) ease-in-out;
 
     @starting-style {
       translate: -7% -14% -2500px;
       rotate: 0.6 0.3 -0.4 90deg;
     }
+  }
+
+  .scene:has(.notebook__page:target) {
+    --transition-delay: 0s;
+    --rotate-duration: 0s;
+    --translate-duration: 0s;
+    --notebook-cover-translate-delay: 0.5s;
+    --notebook-cover-rotate-delay: 0s;
   }
 
   @media screen and (orientation: landscape) {
@@ -1198,7 +1211,11 @@ const notebookPages = () => {
   .notebook__cover {
     grid-area: 1/1/-1/-1;
     translate: 0 0 0;
-    transition: translate 0.5s 5s;
+    transition: translate 0.5s
+      calc(
+        var(--rotate-duration) + var(--transition-delay) +
+          var(--notebook-cover-translate-delay)
+      );
 
     @starting-style {
       translate: 0 0 var(--thickness);
@@ -1283,7 +1300,12 @@ const notebookPages = () => {
     background: var(--color-threejs-journey-base);
     overflow: clip;
     rotate: y -180deg;
-    transition: rotate 2s 4.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+    transition: rotate 2s
+      calc(
+        var(--rotate-duration) + var(--transition-delay) +
+          var(--notebook-cover-rotate-delay)
+      )
+      cubic-bezier(0.645, 0.045, 0.355, 1);
 
     @starting-style {
       rotate: y 0deg;
@@ -1372,6 +1394,12 @@ const notebookPages = () => {
   :is(.notebook__page__back, .notebook__page__front) {
     rotate: y -180deg;
     transition: rotate 2s cubic-bezier(0.645, 0.045, 0.355, 1);
+
+    @starting-style {
+      rotate: y 0deg;
+      transition: rotate 2s var(--notebook-cover-rotate-delay)
+        cubic-bezier(0.645, 0.045, 0.355, 1);
+    }
   }
 
   .notebook:not(:has(.notebook__page:target)) .notebook__page,
