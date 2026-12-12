@@ -1,14 +1,138 @@
 ---
-import Description from '../components/Description.astro'
-import Link from '../components/Link.astro'
 import Layout from '../layouts/Layout.astro'
-import ChevronLeft from '../assets/icons/chevron-left.svg'
-import ChevronRight from '../assets/icons/chevron-right.svg'
 import ThreeJSLogo from '../assets/threejs-logo.svg'
 import JSLogo from '../assets/javascript-logo.svg'
 import TSLogo from '../assets/typescript-logo.svg'
 import HTML5Logo from '../assets/html5-logo.svg'
 import CSSLogo from '../assets/css-logo.svg'
+import NotebookPageContent, {
+  type NavLink,
+  type NotebookPageContentProps,
+} from '../components/NotebookPageContent.astro'
+
+const tableOfContents = [
+  {
+    title: 'Basics',
+    intro:
+      'This first tome is all about fundamentals : geometries, materials, textures... Everything needed to create my first Three.js scenes.',
+    links: [
+      {
+        name: 'hello-world',
+        label: 'Hello world !',
+      },
+      {
+        name: 'primitives-ramen-bowl',
+        label: 'Primitive ramen bowl',
+      },
+      {
+        name: 'pixel-art-bush',
+        label: 'Pixel art bush',
+      },
+      {
+        name: 'playing-with-toon-material',
+        label: 'Playing with toon material',
+      },
+      {
+        name: 'playing-with-matcap-material',
+        label: 'Playing with matcap material',
+      },
+      {
+        name: 'eye-see-you',
+        label: 'Eye see you',
+      },
+      {
+        name: 'text-scene',
+        label: 'Text scene',
+      },
+    ],
+  },
+]
+
+const linksPerPage = 4
+
+const generatePrevLinkParams = (
+  currentChapterIndex: number,
+  currentPartIndex: number,
+): NavLink | null => {
+  if (currentChapterIndex === 0 && currentPartIndex <= 0) return null
+
+  if (currentPartIndex === 0)
+    return {
+      chapter: currentChapterIndex,
+      part: Math.round(
+        tableOfContents[currentChapterIndex - 1].links.length / linksPerPage,
+      ),
+    }
+
+  return {
+    chapter: currentChapterIndex + 1,
+    part: currentPartIndex,
+  }
+}
+
+const generateNextLinkParams = (
+  currentChapterIndex: number,
+  currentPartIndex: number,
+): NavLink | null => {
+  const currentChapterLastPartIndex =
+    Math.round(
+      tableOfContents[currentChapterIndex].links.length / linksPerPage,
+    ) - 1
+
+  if (
+    currentChapterIndex >= tableOfContents.length - 1 &&
+    currentPartIndex >= currentChapterLastPartIndex
+  )
+    return null
+
+  if (currentPartIndex >= currentChapterLastPartIndex) {
+    return {
+      chapter: currentChapterIndex + 2,
+      part: 1,
+    }
+  }
+
+  return {
+    chapter: currentChapterIndex + 1,
+    part: currentPartIndex + 2,
+  }
+}
+
+const navLinkParams = (
+  type: 'prev' | 'next',
+  currentChapterIndex: number,
+  currentPartIndex: number,
+): NavLink | null => {
+  return type === 'prev'
+    ? generatePrevLinkParams(currentChapterIndex, currentPartIndex)
+    : generateNextLinkParams(currentChapterIndex, currentPartIndex)
+}
+
+const notebookPages = () => {
+  const pagesList: NotebookPageContentProps[] = []
+
+  tableOfContents.forEach((chapter, index) => {
+    let chapterPartIndex = 0
+
+    for (let j = 0; j < chapter.links.length; j += linksPerPage) {
+      let pageContent = {
+        currentChapter: index + 1,
+        currentPart: chapterPartIndex + 1,
+        title: chapter.title,
+        intro: j === 0 ? chapter.intro : null,
+        links: chapter.links.slice(j, j + linksPerPage),
+        prevLink: navLinkParams('prev', index, chapterPartIndex),
+        nextLink: navLinkParams('next', index, chapterPartIndex),
+      }
+
+      pagesList.push(pageContent)
+
+      chapterPartIndex++
+    }
+  })
+
+  return pagesList
+}
 ---
 
 <Layout>
@@ -106,130 +230,43 @@ import CSSLogo from '../assets/css-logo.svg'
             <header id="intro" class="notebook__page notebook__page--intro">
               <div class="notebook__page__back squared-paper"></div>
               <div class="notebook__page__front squared-paper">
-                <Description title="My journey with three.js journey">
-                  <p>
+                <NotebookPageContent
+                  title="My journey with three.js journey"
+                  nextLink={{ chapter: 1, part: 1 }}
+                >
+                  <p slot="intro">
                     Welcome to this website where I'll share various exercises
-                    and experiments done while learning Three.js from the&nbsp;
+                    and experiments done while learning Three.js from the{' '}
                     <a href="https://threejs-journey.com/" target="_blank">
                       Bruno Simon's three.js journey lessons
                     </a>
                     .
                   </p>
-                </Description>
-
-                <Link
-                  href="#chapter1-1"
-                  withIcon={true}
-                  iconStart={true}
-                  class="notebook__page__front__link"
-                >
-                  <span>Go to chapter 1</span>
-
-                  <ChevronRight width={32} height={32} stroke="currentColor" />
-                </Link>
+                </NotebookPageContent>
               </div>
             </header>
 
-            <section id="chapter1-1" class="notebook__page notebook__page--1">
-              <div class="notebook__page__back squared-paper"></div>
-              <div class="notebook__page__front squared-paper">
-                <Description title="Chapter 1 : Basics">
-                  <p>
-                    This first tome is all about fundamentals : geometries,
-                    materials, textures... Everything needed to create my first
-                    Three.js scenes.
-                  </p>
+            {notebookPages().map((page) => (
+              <section
+                id={`chapter${page.currentChapter}-${page.currentPart}`}
+                class="notebook__page"
+              >
+                <div class="notebook__page__back squared-paper"></div>
 
-                  <ul>
-                    <li>
-                      <a href="/threejs-journey-projects/chapter1/hello-world">
-                        Hello world !
-                      </a>
-                    </li>
-                    <li>
-                      <a href="/threejs-journey-projects/chapter1/primitives-ramen-bowl">
-                        Primitive ramen bowl
-                      </a>
-                    </li>
-                    <li>
-                      <a href="/threejs-journey-projects/chapter1/pixel-art-bush">
-                        Pixel art bush
-                      </a>
-                    </li>
-                    <li>
-                      <a href="/threejs-journey-projects/chapter1/playing-with-toon-material">
-                        Playing with toon material
-                      </a>
-                    </li>
-                  </ul>
-
-                  <Link
-                    href="#intro"
-                    withIcon={true}
-                    class="notebook__page__front__link"
+                <div class="notebook__page__front squared-paper">
+                  <NotebookPageContent
+                    currentChapter={page.currentChapter}
+                    currentPart={page.currentPart}
+                    title={page.title}
+                    links={page.links}
+                    prevLink={page.prevLink}
+                    nextLink={page.nextLink}
                   >
-                    <ChevronLeft width={32} height={32} stroke="currentColor" />
-
-                    <span>Back to intro</span>
-                  </Link>
-
-                  <Link
-                    href="#chapter1-2"
-                    withIcon={true}
-                    class="notebook__page__front__link"
-                  >
-                    <ChevronLeft width={32} height={32} stroke="currentColor" />
-
-                    <span>Go to chapter 1 part 2</span>
-                  </Link>
-                </Description>
-              </div>
-            </section>
-
-            <section id="chapter1-2" class="notebook__page notebook__page--1">
-              <div class="notebook__page__back squared-paper"></div>
-              <div class="notebook__page__front squared-paper">
-                <Description title="Chapter 1 : Basics (part 2)">
-                  <ul>
-                    <li>
-                      <a href="/threejs-journey-projects/chapter1/playing-with-matcap-material">
-                        Playing with matcap material
-                      </a>
-                    </li>
-                    <li>
-                      <a href="/threejs-journey-projects/chapter1/eye-see-you">
-                        Eye see you
-                      </a>
-                    </li>
-                    <li>
-                      <a href="/threejs-journey-projects/chapter1/text-scene">
-                        Text scene
-                      </a>
-                    </li>
-                  </ul>
-
-                  <Link
-                    href="#intro"
-                    withIcon={true}
-                    class="notebook__page__front__link"
-                  >
-                    <ChevronLeft width={32} height={32} stroke="currentColor" />
-
-                    <span>Back to intro</span>
-                  </Link>
-
-                  <Link
-                    href="#chapter1-1"
-                    withIcon={true}
-                    class="notebook__page__front__link"
-                  >
-                    <ChevronLeft width={32} height={32} stroke="currentColor" />
-
-                    <span>Back to chapter 1 part 1</span>
-                  </Link>
-                </Description>
-              </div>
-            </section>
+                    {page.intro && <p slot="intro">{page.intro}</p>}
+                  </NotebookPageContent>
+                </div>
+              </section>
+            ))}
           </div>
         </div>
 

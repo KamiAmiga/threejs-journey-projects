@@ -1,0 +1,115 @@
+---
+import Description from './Description.astro'
+import Link from './Link.astro'
+import ChevronLeft from '../assets/icons/chevron-left.svg'
+import ChevronRight from '../assets/icons/chevron-right.svg'
+
+export interface NavLink {
+  chapter: number
+  part: number
+}
+
+export interface ContentLink {
+  name: string
+  label: string
+}
+
+export interface NotebookPageContentProps {
+  currentChapter: number
+  currentPart: number
+  title: string | null
+  intro: string | null
+  links: ContentLink[]
+  prevLink: NavLink | null
+  nextLink: NavLink | null
+}
+
+type Props = Partial<Omit<NotebookPageContentProps, 'intro'>>
+
+const { currentChapter, currentPart, title, links, prevLink, nextLink } =
+  Astro.props
+
+const generateTitle = () => {
+  if (!currentPart || !currentChapter) return title
+
+  let baseString = `Chapter ${currentChapter}: ${title}`
+
+  if (currentPart < 2) return baseString
+
+  return `${baseString} (part.${currentPart})`
+}
+
+const generateNavLinkLabel = (
+  type: 'prev' | 'next',
+  targetChapter: number,
+  targetPart: number,
+) => {
+  if (!targetChapter && !targetPart) return ''
+
+  return `${type === 'prev' ? 'Back' : 'Go'} to chapter ${targetChapter} (part ${targetPart})`
+}
+---
+
+<div class="notebook-page-content">
+  <Description title={generateTitle()}>
+    <div class="intro">
+      <slot name="intro" />
+    </div>
+  </Description>
+
+  {links?.at(0) && (
+    <ul class="notebook-page-content__content-links">
+      {links.map((link) => (
+        <li>
+          <a
+            href={`/threejs-journey-projects/chapter${currentChapter}/${link.name}`}
+          >
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  )}
+
+  <div class="notebook-page-content__nav-links">
+    <div>
+      {prevLink?.chapter && prevLink?.part && (
+        <Link
+          href={`#chapter${prevLink.chapter}-${prevLink.part}`}
+          withIcon={true}
+          class="notebook__page__front__link"
+        >
+          <ChevronLeft width={32} height={32} stroke="currentColor" />
+
+          <span>
+            {generateNavLinkLabel('prev', prevLink.chapter, prevLink.part)}
+          </span>
+        </Link>
+      )}
+
+      {nextLink?.chapter && nextLink?.part && (
+        <Link
+          href={`#chapter${nextLink.chapter}-${nextLink.part}`}
+          withIcon={true}
+          class="notebook__page__front__link"
+        >
+          <span>
+            {generateNavLinkLabel('next', nextLink.chapter, nextLink.part)}
+          </span>
+
+          <ChevronRight width={32} height={32} stroke="currentColor" />
+        </Link>
+      )}
+    </div>
+
+    {currentChapter && (
+      <Link href="#intro" withIcon={true} class="notebook__page__front__link">
+        <ChevronLeft width={32} height={32} stroke="currentColor" />
+
+        <span>Back to intro</span>
+      </Link>
+    )}
+  </div>
+</div>
+
+<style></style>
