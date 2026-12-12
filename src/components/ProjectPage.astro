@@ -29,6 +29,7 @@ const { class: className, title, ...rest } = Astro.props
         height={32}
         stroke="currentColor"
         class="project-page__navigation__icon"
+        aria-hidden="true"
       />
     </Link>
   </div>
@@ -53,6 +54,7 @@ const { class: className, title, ...rest } = Astro.props
           height={32}
           stroke="currentColor"
           class="project-page__navigation__icon"
+          aria-hidden="true"
         />
 
         <Fragment slot="label">Hide description</Fragment>
@@ -61,7 +63,6 @@ const { class: className, title, ...rest } = Astro.props
       <Link
         href="/threejs-journey-projects"
         class="project-page__navigation project-page__navigation--to-home"
-        withIcon={true}
       >
         <ChevronLeft
           slot="icon-start"
@@ -69,6 +70,7 @@ const { class: className, title, ...rest } = Astro.props
           height={32}
           stroke="currentColor"
           class="project-page__navigation__icon"
+          aria-hidden="true"
         />
 
         <Fragment slot="label">Back to chapters</Fragment>

@@ -59,7 +59,7 @@ const generatePrevLinkParams = (
   if (currentPartIndex === 0)
     return {
       chapter: currentChapterIndex,
-      part: Math.round(
+      part: Math.ceil(
         tableOfContents[currentChapterIndex - 1].links.length / linksPerPage,
       ),
     }
@@ -75,7 +75,7 @@ const generateNextLinkParams = (
   currentPartIndex: number,
 ): NavLink | null => {
   const currentChapterLastPartIndex =
-    Math.round(
+    Math.ceil(
       tableOfContents[currentChapterIndex].links.length / linksPerPage,
     ) - 1
 
@@ -1349,12 +1349,6 @@ const notebookPages = () => {
 
   .notebook__page__front__link {
     margin-block-start: calc(var(--squared-paper-unit) + 1.125rem);
-  }
-
-  ul {
-    padding: 0;
-    margin: 0;
-    list-style-type: none;
   }
 
   /*

@@ -39,7 +39,7 @@ const generateTitle = () => {
   return `${baseString} (part.${currentPart})`
 }
 
-const generateNavLinkLabel = (
+const generateNavLinkAriaLabel = (
   type: 'prev' | 'next',
   targetChapter: number,
   targetPart: number,
@@ -51,10 +51,8 @@ const generateNavLinkLabel = (
 ---
 
 <div class="notebook-page-content">
-  <Description title={generateTitle()}>
-    <div class="intro">
-      <slot name="intro" />
-    </div>
+  <Description title={generateTitle()} class="notebook-page-content__intro">
+    <slot name="intro" />
   </Description>
 
   {links?.at(0) && (
@@ -72,21 +70,27 @@ const generateNavLinkLabel = (
   )}
 
   <div class="notebook-page-content__nav-links">
-    <div>
+    <div class="notebook-page-content__nav-links__prev-next">
       {prevLink?.chapter && prevLink?.part && (
         <Link
           href={`#chapter${prevLink.chapter}-${prevLink.part}`}
           class="notebook__page__front__link"
+          aria-label={generateNavLinkAriaLabel(
+            'prev',
+            prevLink.chapter,
+            prevLink.part,
+          )}
         >
           <ChevronLeft
             slot="icon-start"
             width={32}
             height={32}
             stroke="currentColor"
+            aria-hidden="true"
           />
 
           <Fragment slot="label">
-            {generateNavLinkLabel('prev', prevLink.chapter, prevLink.part)}
+            Chapter {prevLink.chapter}-{prevLink.part}
           </Fragment>
         </Link>
       )}
@@ -95,9 +99,14 @@ const generateNavLinkLabel = (
         <Link
           href={`#chapter${nextLink.chapter}-${nextLink.part}`}
           class="notebook__page__front__link"
+          aria-label={generateNavLinkAriaLabel(
+            'next',
+            nextLink.chapter,
+            nextLink.part,
+          )}
         >
           <Fragment slot="label">
-            {generateNavLinkLabel('next', nextLink.chapter, nextLink.part)}
+            Chapter {nextLink.chapter}-{nextLink.part}
           </Fragment>
 
           <ChevronRight
@@ -105,18 +114,23 @@ const generateNavLinkLabel = (
             width={32}
             height={32}
             stroke="currentColor"
+            aria-hidden="true"
           />
         </Link>
       )}
     </div>
 
     {currentChapter && (
-      <Link href="#intro" class="notebook__page__front__link">
+      <Link
+        href="#intro"
+        class="notebook-page-content__nav-links__back-to-intro"
+      >
         <ChevronLeft
           slot="icon-start"
           width={32}
           height={32}
           stroke="currentColor"
+          aria-hidden="true"
         />
 
         <Fragment slot="label">Back to intro</Fragment>
@@ -125,4 +139,40 @@ const generateNavLinkLabel = (
   </div>
 </div>
 
-<style></style>
+<style>
+  .notebook-page-content__content-links {
+    padding: 0;
+    margin: 0;
+    list-style-type: none;
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-base);
+  }
+
+  .notebook-page-content__intro + .notebook-page-content__content-links {
+    margin-block-start: var(--squared-paper-unit);
+  }
+
+  .notebook-page-content__nav-links {
+    margin-block-start: calc(1.125rem + var(--squared-paper-unit));
+  }
+
+  .notebook-page-content__nav-links__prev-next {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--squared-paper-unit);
+  }
+
+  .notebook-page-content__nav-links__back-to-intro {
+    margin-block-start: calc(1rem + var(--squared-paper-unit) * 2);
+  }
+
+  @media screen and (width >= 40rem) {
+    .notebook-page-content__nav-links {
+      margin-block-start: calc(var(--squared-paper-unit) * 2);
+    }
+
+    .notebook-page-content__nav-links__back-to-intro {
+      margin-block-start: calc(var(--squared-paper-unit) * 3);
+    }
+  }
+</style>
