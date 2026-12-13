@@ -1,0 +1,29 @@
+---
+import Layout from '../../layouts/Layout.astro'
+import ProjectPage from '../../components/ProjectPage.astro'
+import CustomTextures from '../../components/CustomTextures.astro'
+---
+
+<Layout>
+  <ProjectPage title="Custom textures">
+    <CustomTextures slot="project-code" />
+
+    <Fragment slot="project-description">
+      <p>
+        Following the 11th lesson about materials, I wanted to try making my own
+        textures to tweak the different properties of a MeshStandardMaterial.
+      </p>
+      <p>
+        I created very simple textures in Krita for these properties : map,
+        aoMap, displacementMap, metalnessMap, roughnessMap and normalMap. As I
+        noticed in the three.js docs that the MeshToonMaterial shares some
+        common properties with it (map, aoMap and displacementMap), I added a
+        2nd cube with these.
+      </p>
+      <p>
+        Not a very convincing result in my opinion for now ^^'. I leave it for
+        now and will focus on making textures in Blender later
+      </p>
+    </Fragment>
+  </ProjectPage>
+</Layout>

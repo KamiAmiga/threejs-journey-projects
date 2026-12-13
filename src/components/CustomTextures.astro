@@ -1,0 +1,191 @@
+<script>
+  import * as THREE from 'three'
+  import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
+  import GUI from 'lil-gui'
+
+  // THREE Settings
+  THREE.ColorManagement.enabled = false
+
+  // Canvas
+  const canvas = document.querySelector('[data-threejs-canvas]')
+
+  // Debug UI
+  const gui = new GUI({
+    container: document.querySelector(
+      '.project-page__canvas-wrapper',
+    ) as HTMLDivElement,
+  })
+
+  // TextureLoader
+  const loadingManager = new THREE.LoadingManager()
+  const textureLoader = new THREE.TextureLoader(loadingManager)
+
+  // Sizes
+  const sizes = {
+    width: window.innerWidth,
+    height: window.innerHeight,
+  }
+
+  // Scene
+  const scene = new THREE.Scene()
+  scene.background = new THREE.Color(0x71d2ff)
+
+  // Geometries
+  const cubeGeometry = new THREE.BoxGeometry(1, 1, 1, 400, 400, 400)
+
+  // Textures
+  const texturesNames = [
+    'ao',
+    'color',
+    'height',
+    'metalness',
+    'normal',
+    'roughness',
+  ]
+
+  const textures: Record<
+    (typeof texturesNames)[number],
+    THREE.Texture<HTMLImageElement, THREE.TextureEventMap>
+  > = {}
+
+  texturesNames.forEach((name) => {
+    textures[name] = textureLoader.load(
+      `/threejs-journey-projects/textures/threejs-journey-cube/${name}.jpg`,
+    )
+  })
+
+  const toon3ShadesGradientTexture = textureLoader.load(
+    '/threejs-journey-projects/textures/toon-material/toon-3shades-base-texture.jpg',
+  )
+
+  textures.color.colorSpace = THREE.SRGBColorSpace
+
+  // Materials
+  const cubeStandardMaterial = new THREE.MeshStandardMaterial({
+    metalness: 1,
+    roughness: 1,
+    metalnessMap: textures.metalness,
+    roughnessMap: textures.roughness,
+    map: textures.color,
+    aoMap: textures.ao,
+    aoMapIntensity: 0.5,
+    displacementMap: textures.height,
+    displacementScale: 0.02,
+    normalMap: textures.normal,
+  })
+  const cubeToonMaterial = new THREE.MeshToonMaterial({
+    map: textures.color,
+    gradientMap: toon3ShadesGradientTexture,
+    aoMap: textures.ao,
+    aoMapIntensity: 0.5,
+    displacementMap: textures.height,
+    displacementScale: 0.02,
+  })
+
+  // Assembling objects in the scene
+  const standardCube = new THREE.Mesh(cubeGeometry, cubeStandardMaterial)
+  const toonCube = new THREE.Mesh(cubeGeometry, cubeToonMaterial)
+
+  standardCube.position.x = -1
+  toonCube.position.x = 1
+
+  scene.add(standardCube, toonCube)
+
+  // Lights
+  const ambientLight = new THREE.AmbientLight(0xffffff, 1)
+  const pointLight = new THREE.PointLight(0xffffff, 35)
+  pointLight.position.set(0, 1, 2.5)
+
+  scene.add(ambientLight, pointLight)
+
+  // Camera
+  const camera = new THREE.PerspectiveCamera(75, sizes.width / sizes.height)
+  camera.position.set(0, 1, 3)
+  scene.add(camera)
+
+  // Renderer
+  const renderer = canvas
+    ? new THREE.WebGLRenderer({ canvas })
+    : new THREE.WebGLRenderer()
+  renderer.setSize(sizes.width, sizes.height)
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+
+  if (!canvas) {
+    document.body.appendChild(renderer.domElement)
+  }
+
+  // Debug UI Params
+  const ambientLightFolder = gui.addFolder('Ambient light')
+  ambientLightFolder.addColor(ambientLight, 'color')
+  ambientLightFolder.add(ambientLight, 'intensity').min(0).max(10).step(0.1)
+
+  const pointLightFolder = gui.addFolder('Point light')
+  pointLightFolder.addColor(pointLight, 'color')
+  pointLightFolder.add(pointLight, 'intensity').min(0).max(100).step(1)
+  pointLightFolder
+    .add(pointLight.position, 'x')
+    .min(-5)
+    .max(5)
+    .step(0.1)
+    .name('X Pos')
+  pointLightFolder
+    .add(pointLight.position, 'y')
+    .min(-5)
+    .max(5)
+    .step(0.1)
+    .name('Y Pos')
+  pointLightFolder
+    .add(pointLight.position, 'z')
+    .min(-5)
+    .max(5)
+    .step(0.1)
+    .name('Z Pos')
+
+  // Controls
+  const controls = new OrbitControls(camera, renderer.domElement)
+  controls.enableDamping = true
+  controls.minDistance = 2
+  controls.update()
+
+  window.addEventListener('resize', () => {
+    // Update sizes
+    sizes.width = window.innerWidth
+    sizes.height = window.innerHeight
+
+    // Update camera
+    camera.aspect = sizes.width / sizes.height
+    camera.updateProjectionMatrix()
+
+    // Update renderer
+    renderer.setSize(sizes.width, sizes.height)
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+  })
+
+  /**
+   * Animate
+   */
+  const timer = new THREE.Timer()
+  timer.connect(document)
+
+  const tick = () => {
+    timer.update()
+    const timeDelta = timer.getElapsed()
+
+    standardCube.rotation.y = 0.1 * timeDelta
+    toonCube.rotation.y = 0.1 * timeDelta
+
+    standardCube.rotation.x = 0.1 * timeDelta
+    toonCube.rotation.x = 0.1 * timeDelta
+
+    // Update controls
+    controls.update()
+
+    // Render
+    renderer.render(scene, camera)
+
+    // Call tick again on the next frame
+    window.requestAnimationFrame(tick)
+  }
+
+  tick()
+</script>
