@@ -1,0 +1,358 @@
+<script>
+  import * as THREE from 'three'
+  import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
+  import { FontLoader } from 'three/addons/loaders/FontLoader.js'
+  import { TextGeometry } from 'three/addons/geometries/TextGeometry.js'
+
+  // Canvas
+  const canvas = document.querySelector('[data-threejs-canvas]')
+
+  // Common
+  const roomSize = 8
+  const roomHeight = 5
+  const plinthHeight = roomHeight * 0.06
+  const plinthThickness = 0.12
+  const framesNames = ['complicity', 'lanterns', 'sakura', 'sunflowers']
+  const framesInitSize = { width: 1.429, height: 2 }
+  const framesResizeRatio = 1.8
+  const framesSize = {
+    width: framesInitSize.width * framesResizeRatio,
+    height: framesInitSize.height * framesResizeRatio,
+  }
+
+  // TextureLoader
+  const loadingManager = new THREE.LoadingManager()
+  const textureLoader = new THREE.TextureLoader(loadingManager)
+
+  // FontLoader
+  const fontLoader = new FontLoader()
+
+  // Sizes
+  const sizes = {
+    width: window.innerWidth,
+    height: window.innerHeight,
+  }
+
+  // Scene
+  const scene = new THREE.Scene()
+  scene.background = new THREE.Color(0xededed)
+
+  // Geometries
+  const floorGeometry = new THREE.PlaneGeometry(roomSize, roomSize)
+  const wallGeometry = new THREE.PlaneGeometry(roomSize, roomHeight)
+  const plinthGeometry = new THREE.BoxGeometry(
+    roomSize,
+    plinthHeight,
+    plinthThickness,
+  )
+  const frameGeometry = new THREE.PlaneGeometry(
+    framesSize.width,
+    framesSize.height,
+  )
+  const orbitTargetGeometry = new THREE.BoxGeometry()
+
+  // Frames Textures
+  const textures: Record<
+    (typeof framesNames)[number],
+    THREE.Texture<HTMLImageElement, THREE.TextureEventMap>
+  > = {}
+
+  framesNames.forEach((name) => {
+    textures[`frame-${name}`] = textureLoader.load(
+      `/threejs-journey-projects/textures/gallery-of-drawings/${name}.jpg`,
+    )
+  })
+
+  Object.values(textures).forEach((texture) => {
+    texture.colorSpace = THREE.SRGBColorSpace
+  })
+
+  // Floor Textures
+  const marble86Textures = {
+    color: textureLoader.load(
+      '/threejs-journey-projects/textures/gallery-of-drawings/marble_86-1K/marble_86_basecolor-1K.png',
+    ),
+    normal: textureLoader.load(
+      '/threejs-journey-projects/textures/gallery-of-drawings/marble_86-1K/marble_86_normal-1K.png',
+    ),
+    roughness: textureLoader.load(
+      '/threejs-journey-projects/textures/gallery-of-drawings/marble_86-1K/marble_86_roughness-1K.png',
+    ),
+  }
+
+  marble86Textures.color.colorSpace = THREE.SRGBColorSpace
+
+  Object.values(marble86Textures).forEach((texture) => {
+    texture.wrapS = THREE.RepeatWrapping
+    texture.wrapT = THREE.RepeatWrapping
+    texture.repeat.x = 4
+    texture.repeat.y = 4
+  })
+
+  // Walls Textures
+  const paintedWall = {
+    color: textureLoader.load(
+      '/threejs-journey-projects/textures/gallery-of-drawings/painted_wall_4-1K/1K-painted_wall_4-diffuse3.jpg',
+    ),
+    normal: textureLoader.load(
+      '/threejs-journey-projects/textures/gallery-of-drawings/painted_wall_4-1K/1K-painted_wall_4-normal.jpg',
+    ),
+    ao: textureLoader.load(
+      '/threejs-journey-projects/textures/gallery-of-drawings/painted_wall_4-1K/1K-painted_wall_4-ao.jpg',
+    ),
+  }
+
+  paintedWall.color.colorSpace = THREE.SRGBColorSpace
+
+  // Materials
+  const orbitTargetMaterial = new THREE.MeshBasicMaterial({
+    transparent: true,
+    opacity: 0,
+  })
+  const floorMaterial = new THREE.MeshStandardMaterial({
+    metalness: 0,
+    roughness: 1,
+    map: marble86Textures.color,
+    normalMap: marble86Textures.normal,
+    roughnessMap: marble86Textures.roughness,
+  })
+  const wallMaterial = new THREE.MeshStandardMaterial({
+    metalness: 0.2,
+    roughness: 0.6,
+    map: paintedWall.color,
+    normalMap: paintedWall.normal,
+    aoMap: paintedWall.ao,
+  })
+  const plinthMaterial = new THREE.MeshStandardMaterial({
+    metalness: 0.1,
+    roughness: 0.5,
+    color: new THREE.Color(0xffffff),
+  })
+  const frameNameMaterial = new THREE.MeshStandardMaterial({
+    metalness: 0,
+    roughness: 0.8,
+    color: new THREE.Color(0xffffff),
+  })
+
+  const framesMaterial: Record<
+    keyof typeof textures,
+    THREE.MeshStandardMaterial
+  > = {}
+
+  Object.keys(textures).forEach((texture) => {
+    framesMaterial[texture] = new THREE.MeshStandardMaterial({
+      metalness: 0.1,
+      roughness: 0.4,
+      map: textures[texture],
+    })
+  })
+
+  // Assembling objects in the scene
+  const floor = new THREE.Mesh(floorGeometry, floorMaterial)
+  const orbitTarget = new THREE.Mesh(orbitTargetGeometry, orbitTargetMaterial)
+
+  floor.rotation.x = Math.PI * -0.5
+  orbitTarget.position.set(0, 2, 0)
+
+  const wallsHeightPos = roomHeight * 0.5
+  const plinthsHeightPos = plinthHeight * 0.5
+
+  framesNames.forEach((name, index) => {
+    const frameMesh = new THREE.Mesh(
+      frameGeometry,
+      framesMaterial[`frame-${name}`],
+    )
+    const wallMesh = new THREE.Mesh(wallGeometry, wallMaterial)
+    const plinthMesh = new THREE.Mesh(plinthGeometry, plinthMaterial)
+
+    const frameLateralDisplacement = roomSize * 0.166
+
+    switch (index) {
+      case 0:
+        frameMesh.position.set(
+          frameLateralDisplacement * -1,
+          wallsHeightPos,
+          roomSize * -0.5 + 0.1,
+        )
+        wallMesh.position.set(0, wallsHeightPos, roomSize * -0.5)
+        plinthMesh.position.set(0, plinthsHeightPos, roomSize * -0.5)
+        break
+      case 1:
+        frameMesh.rotation.y = Math.PI
+        frameMesh.position.set(
+          frameLateralDisplacement,
+          wallsHeightPos,
+          roomSize * 0.5 - 0.1,
+        )
+        wallMesh.rotation.y = Math.PI
+        wallMesh.position.set(0, wallsHeightPos, roomSize * 0.5)
+        plinthMesh.rotation.y = Math.PI
+        plinthMesh.position.set(0, plinthsHeightPos, roomSize * 0.5)
+        break
+      case 2:
+        frameMesh.rotation.y = Math.PI * -0.5
+        frameMesh.position.set(
+          roomSize * 0.5 - 0.1,
+          wallsHeightPos,
+          frameLateralDisplacement * -1,
+        )
+        wallMesh.rotation.y = Math.PI * -0.5
+        wallMesh.position.set(roomSize * 0.5, wallsHeightPos, 0)
+        plinthMesh.rotation.y = Math.PI * -0.5
+        plinthMesh.position.set(roomSize * 0.5, plinthsHeightPos, 0)
+        break
+      case 3:
+        frameMesh.rotation.y = Math.PI * 0.5
+        frameMesh.position.set(
+          roomSize * -0.5 + 0.1,
+          wallsHeightPos,
+          frameLateralDisplacement,
+        )
+        wallMesh.rotation.y = Math.PI * 0.5
+        wallMesh.position.set(roomSize * -0.5, wallsHeightPos, 0)
+        plinthMesh.rotation.y = Math.PI * 0.5
+        plinthMesh.position.set(roomSize * -0.5, plinthsHeightPos, 0)
+        break
+      default:
+        break
+    }
+
+    scene.add(frameMesh, wallMesh, plinthMesh)
+  })
+
+  fontLoader.load(
+    '/threejs-journey-projects/threejs-fonts/helvetiker/helvetiker_regular.typeface.json',
+    (font) => {
+      const textGeometryParams = {
+        font,
+        size: 0.2,
+        depth: 0.025,
+        curveSegments: 12,
+      }
+      const frameNameLateralDisplacement = roomSize * 0.033
+      const frameNameYPos = 1.2
+
+      framesNames.forEach((name, index) => {
+        const frameNameGeometry = new TextGeometry(
+          name.toLocaleUpperCase(),
+          textGeometryParams,
+        )
+
+        const frameNameMesh = new THREE.Mesh(
+          frameNameGeometry,
+          frameNameMaterial,
+        )
+
+        switch (index) {
+          case 0:
+            frameNameMesh.position.set(
+              frameNameLateralDisplacement,
+              frameNameYPos,
+              roomSize * -0.5,
+            )
+            break
+          case 1:
+            frameNameMesh.rotation.y = Math.PI
+            frameNameMesh.position.set(
+              frameNameLateralDisplacement * -1,
+              frameNameYPos,
+              roomSize * 0.5,
+            )
+            break
+          case 2:
+            frameNameMesh.rotation.y = Math.PI * -0.5
+            frameNameMesh.position.set(
+              roomSize * 0.5,
+              frameNameYPos,
+              frameNameLateralDisplacement,
+            )
+            break
+          case 3:
+            frameNameMesh.rotation.y = Math.PI * 0.5
+            frameNameMesh.position.set(
+              roomSize * -0.5,
+              frameNameYPos,
+              frameNameLateralDisplacement * -1,
+            )
+            break
+          default:
+            break
+        }
+
+        scene.add(frameNameMesh)
+      })
+    },
+  )
+
+  scene.add(orbitTarget, floor)
+
+  // Lights
+  const ambientLight = new THREE.AmbientLight(0xdad7c5, 2.5)
+  const pointLightFront = new THREE.PointLight(0xffffff, 12)
+  const pointLightBack = new THREE.PointLight(0xffffff, 12)
+  const pointLightRight = new THREE.PointLight(0xffffff, 12)
+  const pointLightLeft = new THREE.PointLight(0xffffff, 12)
+
+  const pointLightYPos = roomHeight * 1.2
+  pointLightFront.position.set(0, pointLightYPos, roomSize * -0.25)
+  pointLightBack.position.set(0, pointLightYPos, roomSize * 0.25)
+  pointLightRight.position.set(roomSize * 0.25, pointLightYPos, 0)
+  pointLightLeft.position.set(roomSize * -0.25, pointLightYPos, 0)
+
+  scene.add(
+    ambientLight,
+    pointLightFront,
+    pointLightBack,
+    pointLightRight,
+    pointLightLeft,
+  )
+
+  // Camera
+  const camera = new THREE.PerspectiveCamera(60, sizes.width / sizes.height)
+  camera.position.set(0, 2, 0)
+  scene.add(camera)
+
+  // Renderer
+  const renderer = canvas
+    ? new THREE.WebGLRenderer({ canvas })
+    : new THREE.WebGLRenderer()
+  renderer.setSize(sizes.width, sizes.height)
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+
+  if (!canvas) {
+    document.body.appendChild(renderer.domElement)
+  }
+
+  // Controls
+  const controls = new OrbitControls(camera, renderer.domElement)
+  controls.enableDamping = true
+  controls.target = orbitTarget.position
+  controls.update()
+
+  window.addEventListener('resize', () => {
+    // Update sizes
+    sizes.width = window.innerWidth
+    sizes.height = window.innerHeight
+
+    // Update camera
+    camera.aspect = sizes.width / sizes.height
+    camera.updateProjectionMatrix()
+
+    // Update renderer
+    renderer.setSize(sizes.width, sizes.height)
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+  })
+
+  const tick = () => {
+    // Update controls
+    controls.update()
+
+    // Render
+    renderer.render(scene, camera)
+
+    // Call tick again on the next frame
+    window.requestAnimationFrame(tick)
+  }
+
+  tick()
+</script>

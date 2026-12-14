@@ -1,0 +1,29 @@
+---
+import Layout from '../../layouts/Layout.astro'
+import ProjectPage from '../../components/ProjectPage.astro'
+import GalleryOfDrawings from '../../components/GalleryOfDrawings.astro'
+---
+
+<Layout>
+  <ProjectPage title="Gallery of drawings">
+    <GalleryOfDrawings slot="project-code" />
+
+    <Fragment slot="project-description">
+      <p>
+        A small gallery scene where I played a bit more with the
+        MeshStandardMaterial and OrbitControls.
+      </p>
+      <p>
+        To fix the OrbitControls at the center of the scene, I made it target a
+        transparent box at the center of the scene, at the same initial position
+        of the camera. I lost zoom and panning but it allowed me to quickly get
+        a 360° view of the room. I'm pretty sure it's a completely unorthodox
+        way of using OrbitControls, but... it... kinda works ?
+      </p>
+      <p>
+        I found the walls and floor textures online, but the frames are some of
+        my illustrations ;)
+      </p>
+    </Fragment>
+  </ProjectPage>
+</Layout>
