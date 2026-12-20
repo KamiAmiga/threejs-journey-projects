@@ -1,0 +1,26 @@
+---
+import Layout from '../../layouts/Layout.astro'
+import ProjectPage from '../../components/ProjectPage.astro'
+import TacticalRPGCharacter from '../../components/TacticalRPGCharacter.astro'
+---
+
+<Layout>
+  <ProjectPage title="Tactical RPG character">
+    <TacticalRPGCharacter slot="project-code" />
+
+    <Fragment slot="project-description">
+      <p>
+        I wanted to make an isometric scene using OrthographicCamera, and the
+        idea of a tactical game class selection came naturally.
+      </p>
+      <p>
+        I was mainly inspired by the remake of Final Fantasy Tactics. I drew 2D
+        sprites for each class : one for the back view and one for the front and
+        applied them on a PlaneGeometry. I then changed the texture map and
+        flipped it according to the current camera angle that I get from the
+        OrbitControls.getAzimuthalAngle() method. I also set make the character
+        Mesh face the camera by setting its y rotation equal to that same angle.
+      </p>
+    </Fragment>
+  </ProjectPage>
+</Layout>

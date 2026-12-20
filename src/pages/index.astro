@@ -15,7 +15,7 @@ const tableOfContents = [
   {
     title: 'Basics',
     intro:
-      'This first tome is all about fundamentals : geometries, materials, textures... Everything needed to create my first Three.js scenes.',
+      'This first chapter is all about fundamentals : geometries, materials, textures... Everything needed to create my first Three.js scenes.',
     links: [
       {
         name: 'hello-world',
@@ -48,6 +48,14 @@ const tableOfContents = [
       {
         name: 'text-scene',
         label: 'Text scene',
+      },
+      {
+        name: 'gallery-of-drawings',
+        label: 'Gallery of drawings',
+      },
+      {
+        name: 'tactical-rpg-character',
+        label: 'Tactical RPG Character',
       },
     ],
   },
@@ -119,13 +127,13 @@ const notebookPages = () => {
   tableOfContents.forEach((chapter, index) => {
     let chapterPartIndex = 0
 
-    for (let j = 0; j < chapter.links.length; j += linksPerPage) {
+    for (let i = 0; i < chapter.links.length; i += linksPerPage) {
       let pageContent = {
         currentChapter: index + 1,
         currentPart: chapterPartIndex + 1,
         title: chapter.title,
-        intro: j === 0 ? chapter.intro : null,
-        links: chapter.links.slice(j, j + linksPerPage),
+        intro: i === 0 ? chapter.intro : null,
+        links: chapter.links.slice(i, i + linksPerPage),
         prevLink: navLinkParams('prev', index, chapterPartIndex),
         nextLink: navLinkParams('next', index, chapterPartIndex),
       }
