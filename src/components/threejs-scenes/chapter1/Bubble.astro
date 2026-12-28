@@ -1,0 +1,155 @@
+<script>
+  import * as THREE from 'three'
+  import gsap from 'gsap'
+  import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
+  import { HDRLoader } from 'three/examples/jsm/loaders/HDRLoader.js'
+  import GUI from 'lil-gui'
+
+  // Canvas
+  const canvas = document.querySelector('[data-threejs-canvas]')
+
+  // Debug UI
+  const gui = new GUI({
+    container: document.querySelector(
+      '.project-page__canvas-wrapper',
+    ) as HTMLDivElement,
+  })
+
+  // Init GSAP timeline
+  const timeline = gsap.timeline()
+
+  // Sizes
+  const sizes = {
+    width: window.innerWidth,
+    height: window.innerHeight,
+  }
+
+  // Scene
+  const scene = new THREE.Scene()
+  scene.background = new THREE.Color(0xebddfe)
+
+  // Environment map
+  const hdrLoader = new HDRLoader()
+  hdrLoader.load(
+    '/threejs-journey-projects/textures/bubble/qwantani_dusk_2_puresky_1k.hdr',
+    (environmentMap) => {
+      environmentMap.mapping = THREE.EquirectangularReflectionMapping
+      scene.background = environmentMap
+      scene.environment = environmentMap
+    },
+  )
+
+  // Geometries
+  const bubbleGeometry = new THREE.SphereGeometry(3.5)
+
+  // Materials
+  const bubbleMaterial = new THREE.MeshPhysicalMaterial({
+    color: 0xc8e2fd,
+    opacity: 0.66,
+    metalness: 0,
+    roughness: 0,
+    transmission: 1,
+    ior: 2.74,
+    iridescence: 0.8,
+    iridescenceIOR: 1.38,
+    iridescenceThicknessRange: [500, 660],
+    thickness: 0.05,
+    clearcoat: 1,
+    clearcoatRoughness: 0,
+    transparent: true,
+  })
+
+  // Assembling objects in the scene
+  const bubble = new THREE.Mesh(bubbleGeometry, bubbleMaterial)
+
+  scene.add(bubble)
+
+  // GSAP Timeline
+  timeline.to(bubble.position, {
+    duration: 4,
+    y: -0.5,
+    ease: 'sine.inOut',
+    repeat: -1,
+    yoyoEase: 'sine.inOut',
+  })
+
+  // Camera
+  const camera = new THREE.PerspectiveCamera(75, sizes.width / sizes.height)
+  camera.position.set(0, 2, 10)
+  scene.add(camera)
+
+  // Lights
+  const pointLight = new THREE.PointLight(0xffffff, 40)
+  pointLight.position.set(0, 20, 0)
+
+  scene.add(pointLight)
+
+  // Renderer
+  const renderer = canvas
+    ? new THREE.WebGLRenderer({ canvas })
+    : new THREE.WebGLRenderer()
+  renderer.setSize(sizes.width, sizes.height)
+
+  if (!canvas) {
+    document.body.appendChild(renderer.domElement)
+  }
+
+  // Debug UI Params
+  gui.addColor(bubbleMaterial, 'color')
+  gui.add(bubbleMaterial, 'opacity').min(0).max(1).step(0.01)
+  gui.add(bubbleMaterial, 'roughness').min(0).max(1).step(0.01)
+  gui.add(bubbleMaterial, 'metalness').min(0).max(1).step(0.01)
+  gui.add(bubbleMaterial, 'transmission').min(0).max(1).step(0.01)
+  gui.add(bubbleMaterial, 'ior').min(1).max(5).step(0.01)
+  gui.add(bubbleMaterial, 'iridescence').min(0).max(1).step(0.01)
+  gui.add(bubbleMaterial, 'iridescenceIOR').min(1).max(2.5).step(0.01)
+  gui
+    .add(bubbleMaterial.iridescenceThicknessRange, '0')
+    .min(0)
+    .max(1000)
+    .step(1)
+    .name('iridescenceThicknessRangeMin')
+  gui
+    .add(bubbleMaterial.iridescenceThicknessRange, '1')
+    .min(0)
+    .max(1000)
+    .step(1)
+    .name('iridescenceThicknessRangeMax')
+  gui.add(bubbleMaterial, 'thickness').min(0).max(2).step(0.01)
+  gui.add(bubbleMaterial, 'clearcoat').min(0).max(1).step(0.01)
+  gui.add(bubbleMaterial, 'clearcoatRoughness').min(0).max(1).step(0.01)
+
+  // Controls
+  const controls = new OrbitControls(camera, renderer.domElement)
+  controls.enableDamping = true
+  controls.minDistance = 5
+  controls.maxDistance = 30
+  controls.update()
+
+  window.addEventListener('resize', () => {
+    // Update sizes
+    sizes.width = window.innerWidth
+    sizes.height = window.innerHeight
+
+    // Update camera
+    camera.aspect = sizes.width / sizes.height
+    camera.updateProjectionMatrix()
+
+    // Update renderer
+    renderer.setSize(sizes.width, sizes.height)
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+  })
+
+  const tick = () => {
+    // Update controls
+    controls.update()
+
+    // Render
+    renderer.render(scene, camera)
+
+    // Call tick again on the next frame
+    window.requestAnimationFrame(tick)
+  }
+
+  tick()
+</script>

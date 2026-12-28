@@ -1,0 +1,18 @@
+---
+import Layout from '../../layouts/Layout.astro'
+import ProjectPage from '../../components/ProjectPage.astro'
+import Bubble from '../../components/threejs-scenes/chapter1/Bubble.astro'
+---
+
+<Layout>
+  <ProjectPage title="Bubble">
+    <Bubble slot="project-code" />
+
+    <Fragment slot="project-description">
+      <p>
+        I spent some time experimenting with MeshPhysicalMaterial and
+        environmentMaps, and I ended up making this little bubble.
+      </p>
+    </Fragment>
+  </ProjectPage>
+</Layout>
