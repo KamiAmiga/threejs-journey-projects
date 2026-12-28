@@ -1,0 +1,26 @@
+---
+import Layout from '../../layouts/Layout.astro'
+import ProjectPage from '../../components/ProjectPage.astro'
+import RectAreaLight from '../../components/threejs-scenes/chapter2/RectAreaLight.astro'
+---
+
+<Layout>
+  <ProjectPage title="Playing with RectAreaLight">
+    <RectAreaLight slot="project-code" />
+
+    <Fragment slot="project-description">
+      <p>
+        To experiment with the RectAreaLight, I started with a scene that was
+        quite similar to the Bubble one : a SphereGeometry at the center of the
+        scene and an environmentMap.
+      </p>
+      <p>
+        I used a MeshStandardMaterial with metalness set to 1 to nicely reflect
+        the environmentMap and the RectAreaLights. I decreased the intensity of
+        the environmentMap and scene background to make the lights pop more. I
+        liked the aspect of the RectAreaLight helpers so I kept them in the
+        scene.
+      </p>
+    </Fragment>
+  </ProjectPage>
+</Layout>

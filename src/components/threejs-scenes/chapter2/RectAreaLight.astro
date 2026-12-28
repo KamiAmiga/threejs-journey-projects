@@ -1,0 +1,137 @@
+<script>
+  import * as THREE from 'three'
+  import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
+  import { RectAreaLightHelper } from 'three/addons/helpers/RectAreaLightHelper.js'
+  import { HDRLoader } from 'three/examples/jsm/loaders/HDRLoader.js'
+  import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUniformsLib.js'
+  import GUI from 'lil-gui'
+
+  // Canvas
+  const canvas = document.querySelector('[data-threejs-canvas]')
+
+  // Debug UI
+  const gui = new GUI({
+    container: document.querySelector(
+      '.project-page__canvas-wrapper',
+    ) as HTMLDivElement,
+  })
+
+  // Sizes
+  const sizes = {
+    width: window.innerWidth,
+    height: window.innerHeight,
+  }
+
+  // Scene
+  const scene = new THREE.Scene()
+  scene.background = new THREE.Color(0x000000)
+
+  // Geometries
+  const sphereGeometry = new THREE.SphereGeometry(4)
+
+  // Materials
+  const sphereMaterial = new THREE.MeshStandardMaterial({
+    color: 0xcdcdcd,
+    metalness: 1,
+    roughness: 0.15,
+  })
+
+  // Environment map
+  const hdrLoader = new HDRLoader()
+  hdrLoader.load(
+    '/threejs-journey-projects/textures/rect-area-light/ferndale_studio_11_1k.hdr',
+    (environmentMap) => {
+      environmentMap.mapping = THREE.EquirectangularReflectionMapping
+      scene.background = environmentMap
+      scene.environment = environmentMap
+      scene.backgroundIntensity = 0.1
+      scene.environmentIntensity = 0.6
+    },
+  )
+
+  // Assembling objects in the scene
+  const sphereMesh = new THREE.Mesh(sphereGeometry, sphereMaterial)
+
+  scene.add(sphereMesh)
+
+  // Camera
+  const camera = new THREE.PerspectiveCamera(75, sizes.width / sizes.height)
+  camera.position.set(0, 3, 12)
+  scene.add(camera)
+
+  // // Lights
+  RectAreaLightUniformsLib.init()
+
+  const redLight = new THREE.RectAreaLight(0xf40046, 100, 6, 9)
+  const cyanLight = new THREE.RectAreaLight(0x00d5d5, 100, 6, 9)
+  const redLightHelper = new RectAreaLightHelper(redLight)
+  const cyanLightHelper = new RectAreaLightHelper(cyanLight)
+  const lightsGroup = new THREE.Group()
+
+  redLight.position.set(-10, 0, 0)
+  cyanLight.position.set(10, 0, 0)
+  redLight.lookAt(sphereMesh.position)
+  cyanLight.lookAt(sphereMesh.position)
+
+  lightsGroup.add(redLight, cyanLight, redLightHelper, cyanLightHelper)
+
+  scene.add(lightsGroup)
+
+  // Renderer
+  const renderer = canvas
+    ? new THREE.WebGLRenderer({ canvas })
+    : new THREE.WebGLRenderer()
+  renderer.setSize(sizes.width, sizes.height)
+
+  if (!canvas) {
+    document.body.appendChild(renderer.domElement)
+  }
+
+  // Debug UI Params
+  gui.addColor(redLight, 'color').name('Light 1 color')
+  gui.addColor(cyanLight, 'color').name('Light 2 color')
+  gui.add(sphereMaterial, 'roughness').min(0).max(1).step(0.01)
+  gui.add(sphereMaterial, 'metalness').min(0).max(1).step(0.01)
+
+  // Controls
+  const controls = new OrbitControls(camera, renderer.domElement)
+  controls.enableDamping = true
+  controls.update()
+
+  window.addEventListener('resize', () => {
+    // Update sizes
+    sizes.width = window.innerWidth
+    sizes.height = window.innerHeight
+
+    // Update camera
+    camera.aspect = sizes.width / sizes.height
+    camera.updateProjectionMatrix()
+
+    // Update renderer
+    renderer.setSize(sizes.width, sizes.height)
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+  })
+
+  // Animate
+  const timer = new THREE.Timer()
+  timer.connect(document)
+
+  const tick = () => {
+    timer.update()
+    const timeDelta = timer.getElapsed()
+
+    lightsGroup.rotation.y = 0.33 * timeDelta
+    lightsGroup.rotation.x = 0.15 * timeDelta
+
+    // Update controls
+    controls.update()
+
+    // Render
+    renderer.render(scene, camera)
+
+    // Call tick again on the next frame
+    window.requestAnimationFrame(tick)
+  }
+
+  tick()
+</script>
