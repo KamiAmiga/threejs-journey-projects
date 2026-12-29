@@ -1,0 +1,19 @@
+---
+import Layout from '../../layouts/Layout.astro'
+import ProjectPage from '../../components/ProjectPage.astro'
+import ThreePointLighting from '../../components/threejs-scenes/chapter2/ThreePointLighting.astro'
+---
+
+<Layout>
+  <ProjectPage title="Gallery of drawings">
+    <ThreePointLighting slot="project-code" />
+
+    <Fragment slot="project-description">
+      <p>
+        Another quick scene to play with lights : I tried to make a three-point
+        lighting using 2 DirectionalLights and a SpotLight, each with different
+        intensities and colors.
+      </p>
+    </Fragment>
+  </ProjectPage>
+</Layout>

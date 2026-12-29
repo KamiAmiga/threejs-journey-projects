@@ -1,0 +1,229 @@
+<script>
+  import * as THREE from 'three'
+  import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
+  import { HDRLoader } from 'three/examples/jsm/loaders/HDRLoader.js'
+  import GUI from 'lil-gui'
+
+  // Canvas
+  const canvas = document.querySelector('[data-threejs-canvas]')
+
+  // Debug UI
+  const gui = new GUI({
+    container: document.querySelector(
+      '.project-page__canvas-wrapper',
+    ) as HTMLDivElement,
+  })
+
+  // Sizes
+  const sizes = {
+    width: window.innerWidth,
+    height: window.innerHeight,
+  }
+
+  // Scene
+  const scene = new THREE.Scene()
+  scene.background = new THREE.Color(0x000000)
+
+  // Environment map
+  const hdrLoader = new HDRLoader()
+  hdrLoader.load(
+    '/threejs-journey-projects/env-maps/three-point-lighting/ferndale_studio_12_1k.hdr',
+    (environmentMap) => {
+      environmentMap.mapping = THREE.EquirectangularReflectionMapping
+      scene.background = environmentMap
+      scene.environment = environmentMap
+      scene.backgroundIntensity = 0.2
+      scene.environmentIntensity = 0.005
+    },
+  )
+
+  // Geometries
+  const torusKnotGeometry = new THREE.TorusKnotGeometry(0.5, 0.15, 128, 32)
+
+  // Materials
+  const torusKnotMaterial = new THREE.MeshStandardMaterial({
+    color: new THREE.Color(0xffffff),
+  })
+
+  // Assembling objects in the scene
+  const torusKnot = new THREE.Mesh(torusKnotGeometry, torusKnotMaterial)
+
+  scene.add(torusKnot)
+
+  // Lights
+  const keyLight = new THREE.DirectionalLight(0x71eeff, 2)
+  keyLight.position.set(-2, 5, 10)
+
+  const fillLight = new THREE.DirectionalLight(0x111c88, 1)
+  fillLight.position.set(8, -0.5, 5)
+
+  const backLight = new THREE.SpotLight(0x9303a7, 6, 20, Math.PI * 0.125, 0)
+  backLight.position.set(-4, -0.5, -2.5)
+  backLight.lookAt(torusKnot.position)
+
+  scene.add(keyLight, fillLight, backLight)
+
+  // Lights helpers
+  const keyLightHelper = new THREE.DirectionalLightHelper(keyLight)
+  const fillLightHelper = new THREE.DirectionalLightHelper(fillLight)
+  const backLightHelper = new THREE.SpotLightHelper(backLight)
+
+  scene.add(keyLightHelper, fillLightHelper, backLightHelper)
+
+  // Camera
+  const camera = new THREE.PerspectiveCamera(60, sizes.width / sizes.height)
+  camera.position.set(0, 0, 2.5)
+  scene.add(camera)
+
+  // Renderer
+  const renderer = canvas
+    ? new THREE.WebGLRenderer({ canvas })
+    : new THREE.WebGLRenderer()
+  renderer.setSize(sizes.width, sizes.height)
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+
+  if (!canvas) {
+    document.body.appendChild(renderer.domElement)
+  }
+
+  // Debug UI Params
+  const torusKnotMaterialFolder = gui.addFolder('Torus Knot material')
+  torusKnotMaterialFolder.addColor(torusKnotMaterial, 'color')
+  torusKnotMaterialFolder.addColor(torusKnotMaterial, 'emissive')
+  torusKnotMaterialFolder
+    .add(torusKnotMaterial, 'emissiveIntensity')
+    .min(0)
+    .max(1)
+    .step(0.1)
+  torusKnotMaterialFolder
+    .add(torusKnotMaterial, 'metalness')
+    .min(0)
+    .max(1)
+    .step(0.1)
+  torusKnotMaterialFolder
+    .add(torusKnotMaterial, 'roughness')
+    .min(0)
+    .max(1)
+    .step(0.1)
+
+  const keyLightFolder = gui.addFolder('Key light')
+  keyLightFolder.addColor(keyLight, 'color')
+  keyLightFolder.add(keyLight, 'intensity').min(0).max(10).step(0.1)
+  keyLightFolder
+    .add(keyLight.position, 'x')
+    .min(-20)
+    .max(20)
+    .step(0.1)
+    .name('X Pos')
+  keyLightFolder
+    .add(keyLight.position, 'y')
+    .min(0)
+    .max(20)
+    .step(0.1)
+    .name('Y Pos')
+  keyLightFolder
+    .add(keyLight.position, 'z')
+    .min(-20)
+    .max(20)
+    .step(0.1)
+    .name('Z Pos')
+
+  const fillLightFolder = gui.addFolder('Fill light')
+  fillLightFolder.addColor(fillLight, 'color')
+  fillLightFolder.add(fillLight, 'intensity').min(0).max(10).step(0.1)
+  fillLightFolder
+    .add(fillLight.position, 'x')
+    .min(-20)
+    .max(20)
+    .step(0.1)
+    .name('X Pos')
+  fillLightFolder
+    .add(fillLight.position, 'y')
+    .min(-5)
+    .max(0)
+    .step(0.1)
+    .name('Y Pos')
+  fillLightFolder
+    .add(fillLight.position, 'z')
+    .min(-20)
+    .max(20)
+    .step(0.1)
+    .name('Z Pos')
+
+  const backLightFolder = gui.addFolder('Back light')
+  backLightFolder.addColor(backLight, 'color')
+  backLightFolder.add(backLight, 'intensity').min(0).max(10).step(0.1)
+  backLightFolder.add(backLight, 'distance').min(5).max(40).step(0.1)
+  backLightFolder
+    .add(backLight, 'angle')
+    .min(0)
+    .max(Math.PI * 0.5)
+    .step(0.1)
+  backLightFolder.add(backLight, 'penumbra').min(0).max(1).step(0.1)
+  backLightFolder.add(backLight, 'decay').min(0).max(1).step(0.1)
+  backLightFolder
+    .add(backLight.position, 'x')
+    .min(-20)
+    .max(20)
+    .step(0.1)
+    .name('X Pos')
+  backLightFolder
+    .add(backLight.position, 'y')
+    .min(-5)
+    .max(5)
+    .step(0.1)
+    .name('Y Pos')
+  backLightFolder
+    .add(backLight.position, 'z')
+    .min(-20)
+    .max(20)
+    .step(0.1)
+    .name('Z Pos')
+
+  // Controls
+  const controls = new OrbitControls(camera, renderer.domElement)
+  controls.enableDamping = true
+  controls.update()
+
+  window.addEventListener('resize', () => {
+    // Update sizes
+    sizes.width = window.innerWidth
+    sizes.height = window.innerHeight
+
+    // Update camera
+    camera.aspect = sizes.width / sizes.height
+    camera.updateProjectionMatrix()
+
+    // Update renderer
+    renderer.setSize(sizes.width, sizes.height)
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+  })
+
+  /**
+   * Animate
+   */
+  const timer = new THREE.Timer()
+  timer.connect(document)
+
+  const tick = () => {
+    timer.update()
+    const timeDelta = timer.getElapsed()
+
+    torusKnot.rotation.y = 0.15 * timeDelta
+    torusKnot.rotation.x = 0.25 * timeDelta
+
+    // Update controls
+    controls.update()
+    keyLightHelper.update()
+    fillLightHelper.update()
+    backLightHelper.update()
+
+    // Render
+    renderer.render(scene, camera)
+
+    // Call tick again on the next frame
+    window.requestAnimationFrame(tick)
+  }
+
+  tick()
+</script>
